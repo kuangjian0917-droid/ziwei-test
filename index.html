@@ -1,63 +1,249 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>紫微斗数命盘报告 · 你最像哪颗主星</title>
+<title>星盘性格图鉴 · 紫微斗数专业命盘报告</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0d0b08;color:#e8dcc0;font-family:"Noto Serif SC",serif}
-.wrap{max-width:720px;margin:0 auto;padding:20px 16px 60px}
-.hero{text-align:center;padding:36px 10px 10px}
-.hero .sub{color:#c9a227;letter-spacing:.35em;font-size:13px}
-h1{font-size:42px;margin:12px 0 6px;background:linear-gradient(180deg,#f3d27a,#c9a227);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:#b8a888;line-height:1.7}
-.card{background:#171310;border:1px solid #3a2f1c;border-radius:14px;padding:20px;margin:18px 0}
-label{display:block;margin:12px 0 6px;color:#c9a227;font-size:14px}
-input,select{width:100%;padding:12px;border-radius:8px;border:1px solid #4a3d24;background:#0d0b08;color:#e8dcc0;font-size:16px}
-.row{display:flex;gap:10px}.row>*{flex:1}
-button{width:100%;padding:15px;margin-top:18px;border:0;border-radius:10px;background:linear-gradient(180deg,#e3bc4e,#b8912a);color:#1a1408;font-size:18px;font-weight:700;cursor:pointer}
-button.ghost{background:transparent;border:1px solid #c9a227;color:#c9a227}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.palace{border:1px solid #3a2f1c;border-radius:8px;padding:8px;min-height:86px;background:#120f0b;font-size:13px}
-.palace.ming{border-color:#c9a227;background:#1d170c}
-.palace b{color:#c9a227}.palace .gz{color:#8a7a5c;font-size:11px}
-.star{display:inline-block;margin:2px 3px 0 0}.sha{color:#c96a5a}.lucky{color:#9db87c}
-.sihua{color:#f3d27a;font-weight:700}
-h2{color:#f3d27a;border-left:4px solid #c9a227;padding-left:10px;font-size:20px}
-p{line-height:1.85;color:#d8cba8}.kw{display:inline-block;border:1px solid #c9a227;color:#f3d27a;border-radius:99px;padding:4px 14px;margin:4px}
+*{box-sizing:border-box}
+:root{--navy:#070b1e;--navy2:#0d1330;--gold:#c9a227;--gold-l:#f3d27a;--gold-d:#8a6d1f;--cream:#f0e2bc;--mut:#b8a888}
+html{scroll-behavior:smooth}
+body{margin:0;color:#e8dcc0;font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC","STSong",serif;
+background:
+radial-gradient(1.5px 1.5px at 12% 8%,rgba(255,255,255,.8),transparent 60%),
+radial-gradient(1px 1px at 78% 5%,rgba(255,240,200,.7),transparent 60%),
+radial-gradient(1.5px 1.5px at 34% 22%,rgba(255,255,255,.55),transparent 60%),
+radial-gradient(1px 1px at 92% 30%,rgba(255,255,255,.6),transparent 60%),
+radial-gradient(1.5px 1.5px at 5% 46%,rgba(255,240,200,.5),transparent 60%),
+radial-gradient(1px 1px at 63% 58%,rgba(255,255,255,.5),transparent 60%),
+radial-gradient(1.5px 1.5px at 88% 74%,rgba(255,255,255,.55),transparent 60%),
+radial-gradient(1px 1px at 22% 86%,rgba(255,240,200,.5),transparent 60%),
+radial-gradient(1200px 700px at 50% -10%,#16204d 0%,transparent 60%),
+linear-gradient(180deg,#0a0f2c 0%,#05081a 45%,#070b1e 100%);
+min-height:100vh}
+.wrap{max-width:880px;margin:0 auto;padding:18px 14px 60px}
+/* ===== 立体金字 ===== */
+.gold3d{background:linear-gradient(180deg,#fff6d5 0%,#f9e29a 22%,#eec95e 42%,#b8860f 52%,#f2d276 68%,#d9ae3c 86%,#9a7414 100%);
+-webkit-background-clip:text;background-clip:text;color:transparent;
+-webkit-text-stroke:1px rgba(74,50,5,.85);
+filter:drop-shadow(0 2px 0 #6b4a0e) drop-shadow(0 4px 0 #3d2a05) drop-shadow(0 8px 12px rgba(0,0,0,.65))}
+/* ===== 首屏(与笔记封面同构图) ===== */
+.hero-frame{position:relative;text-align:center;border:2px solid var(--gold);border-radius:20px;
+padding:30px 22px 26px;margin:4px 0 22px;overflow:hidden;
+background:
+radial-gradient(1.6px 1.6px at 8% 14%,#fff,transparent 60%),
+radial-gradient(1.2px 1.2px at 18% 62%,rgba(255,244,205,.9),transparent 60%),
+radial-gradient(1.6px 1.6px at 30% 8%,#fff,transparent 60%),
+radial-gradient(1.2px 1.2px at 44% 88%,rgba(255,255,255,.8),transparent 60%),
+radial-gradient(1.6px 1.6px at 57% 18%,#fff,transparent 60%),
+radial-gradient(1.2px 1.2px at 68% 70%,rgba(255,244,205,.85),transparent 60%),
+radial-gradient(1.6px 1.6px at 80% 10%,#fff,transparent 60%),
+radial-gradient(1.2px 1.2px at 90% 44%,rgba(255,255,255,.85),transparent 60%),
+radial-gradient(1.6px 1.6px at 95% 82%,#fff,transparent 60%),
+radial-gradient(1.2px 1.2px at 5% 90%,rgba(255,244,205,.8),transparent 60%),
+radial-gradient(1.2px 1.2px at 38% 40%,rgba(255,255,255,.6),transparent 60%),
+radial-gradient(1.2px 1.2px at 74% 34%,rgba(255,255,255,.6),transparent 60%),
+radial-gradient(900px 480px at 50% -8%,#1a2560 0%,transparent 62%),
+linear-gradient(180deg,#0b1132 0%,#060a20 55%,#080d28 100%);
+box-shadow:inset 0 0 0 5px #070b1e,inset 0 0 0 6px rgba(201,162,39,.75),inset 0 1px 0 rgba(255,240,200,.25),0 18px 44px rgba(0,0,0,.55)}
+.spark{position:absolute;color:#e9cd7e;font-size:15px;line-height:1;text-shadow:0 0 8px rgba(243,210,122,.8);pointer-events:none}
+.hero-eyebrow{color:#e6cf92;letter-spacing:.42em;text-indent:.42em;font-size:clamp(13px,2.6vw,19px);margin:2px 0 18px}
+.star-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(6px,1.8vw,16px);margin:0 2px 30px}
+.star-card{position:relative;border:2px solid var(--gold);border-radius:12px;padding:10px 4px 20px;
+box-shadow:inset 0 1px 0 rgba(255,240,200,.35),inset 0 0 22px rgba(0,0,0,.45),0 10px 20px rgba(0,0,0,.5)}
+.star-card::before{content:"";position:absolute;inset:4px;border:1px solid rgba(243,210,122,.65);border-radius:8px;pointer-events:none}
+.star-card.c1{background:linear-gradient(180deg,#322a63,#1d1847)}
+.star-card.c2{background:linear-gradient(180deg,#17455c,#0e2c3d)}
+.star-card.c3{background:linear-gradient(180deg,#6b4718,#452c0d)}
+.star-card.c4{background:linear-gradient(180deg,#453520,#2c2113)}
+.star-card.c5{background:linear-gradient(180deg,#1b4a34,#10301f)}
+.star-card svg{display:block;width:97%;margin:2px auto 4px}
+.star-card .sname{color:#fdf6e0;font-weight:900;font-size:clamp(16px,4.4vw,32px);letter-spacing:.08em;line-height:1.25;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.star-card .stag{color:#e6cf92;font-size:clamp(11px,2.7vw,18px);letter-spacing:.14em;margin-top:2px}
+.star-card .dia{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%) rotate(45deg);
+width:17px;height:17px;border:1.6px solid var(--gold);background:#0a0f2c;box-shadow:0 3px 8px rgba(0,0,0,.55)}
+.star-card .dia::after{content:"";position:absolute;inset:4px;background:linear-gradient(135deg,#f9e29a,#c9a227)}
+.hero-capsule{display:inline-block;border:1.6px solid var(--gold);border-radius:99px;padding:9px 30px;
+color:#f3e3b3;font-size:clamp(14px,3.2vw,21px);letter-spacing:.12em;margin:0 0 20px;
+background:rgba(10,15,44,.55);box-shadow:inset 0 1px 0 rgba(255,240,200,.3),0 6px 16px rgba(0,0,0,.4)}
+h1{margin:0;font-weight:900;line-height:1.22}
+h1 .t1{display:block;font-size:clamp(42px,10.5vw,86px);letter-spacing:.04em}
+h1 .t2{display:block;font-size:clamp(34px,8.6vw,68px);letter-spacing:.34em;text-indent:.34em;margin-top:6px}
+.hero-sub{color:#d9c9a3;font-size:clamp(14px,3.4vw,22px);letter-spacing:.14em;margin:20px 0 24px}
+.cta{display:inline-block;width:auto;margin:0 auto;padding:16px 58px;border:1.6px solid #f3d27a;border-radius:99px;
+background:linear-gradient(180deg,#d9ae3c,#a97b14);color:#fff8e6;font-family:inherit;
+font-size:clamp(19px,4.4vw,27px);font-weight:700;letter-spacing:.16em;text-indent:.08em;cursor:pointer;
+text-shadow:0 1px 3px rgba(74,50,5,.7);
+box-shadow:inset 0 1px 0 rgba(255,248,220,.75),inset 0 -3px 8px rgba(74,50,5,.45),0 10px 24px rgba(0,0,0,.55)}
+.cta:hover{filter:brightness(1.08)}
+.sell-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,1.8vw,16px);margin:34px 2px 24px}
+.sell{border:1.6px solid var(--gold);border-radius:12px;padding:18px 4px 16px;background:rgba(11,17,50,.72);
+box-shadow:inset 0 1px 0 rgba(255,240,200,.28),inset 0 0 18px rgba(0,0,0,.4),0 8px 18px rgba(0,0,0,.45)}
+.sell b{display:block;color:#f3d27a;font-size:clamp(14px,3.6vw,24px);letter-spacing:.06em;margin-bottom:7px;text-shadow:0 2px 5px rgba(0,0,0,.6)}
+.sell span{color:#cbbd97;font-size:clamp(11px,2.8vw,17px);letter-spacing:.1em}
+.hero-note{color:#a99a76;font-size:clamp(11px,2.8vw,16px);letter-spacing:.12em;margin:0}
+/* ===== 通用卡片/表单/报告(同一视觉系统) ===== */
+.card{position:relative;background:linear-gradient(180deg,#0e1538 0%,#090f2a 100%);
+border:1.6px solid #8a6d1f;border-radius:16px;padding:22px;margin:18px 0;
+box-shadow:inset 0 1px 0 rgba(255,240,200,.22),inset 0 0 0 4px rgba(7,11,30,.6),inset 0 0 0 5px rgba(201,162,39,.28),0 14px 32px rgba(0,0,0,.5)}
+label{display:block;margin:12px 0 6px;color:#e3bc4e;font-size:14px;letter-spacing:.06em}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #6b5518;background:#060a20;color:var(--cream);font-size:16px;font-family:inherit;color-scheme:dark;box-shadow:inset 0 2px 6px rgba(0,0,0,.5)}
+input:focus,select:focus{outline:2px solid rgba(243,210,122,.55);outline-offset:1px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:150px}
+.switch{display:flex;align-items:center;gap:10px;margin-top:16px;color:var(--cream);font-size:15px;cursor:pointer}
+.switch input{width:22px;height:22px;accent-color:var(--gold)}
+#solarNote{background:rgba(6,10,32,.75);border:1px dashed #6b5518;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:13px;line-height:1.8;color:#cbbd97}
+button{width:100%;padding:15px;margin-top:16px;border:1.6px solid #f3d27a;border-radius:99px;
+background:linear-gradient(180deg,#e3bc4e,#a97b14);color:#241a04;font-family:inherit;font-size:18px;font-weight:700;letter-spacing:.08em;cursor:pointer;
+box-shadow:inset 0 1px 0 rgba(255,248,220,.75),inset 0 -3px 8px rgba(74,50,5,.4),0 8px 20px rgba(0,0,0,.5)}
+button:hover{filter:brightness(1.07)}
+button.ghost{background:rgba(10,15,44,.5);border:1.6px solid var(--gold);color:#f3d27a;box-shadow:inset 0 1px 0 rgba(255,240,200,.25)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.palace{border:1px solid #5d4a16;border-radius:10px;padding:8px;min-height:118px;background:linear-gradient(180deg,#0b1233,#070c24);font-size:13px;line-height:1.55;overflow-wrap:anywhere;box-shadow:inset 0 1px 0 rgba(255,240,200,.14)}
+.palace.ming{border-color:var(--gold);background:linear-gradient(180deg,#1a2150,#0d1338);box-shadow:inset 0 0 0 1px var(--gold),inset 0 1px 0 rgba(255,240,200,.3),0 0 16px rgba(201,162,39,.28)}
+.palace .pname{color:#f3d27a;font-weight:700;font-size:14px;letter-spacing:.05em}
+.palace .gz{color:#9a8a68;font-size:11px}
+.badge{display:inline-block;font-size:10px;border:1px solid var(--gold);color:#f3d27a;border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:1px}
+.badge.shen{border-color:#9db87c;color:#b7cf9a}
+.star{display:inline-block;margin:2px 4px 0 0}
+.major{font-size:16px;font-weight:700;color:#f6ead0}
+.bright{font-size:10px;color:#e3bc4e;vertical-align:super}
+.lucky{color:#9db87c}.sha{color:#e09a84}.adj{color:#9a8a68;font-size:11px}
+.sihua{color:#241a04;background:linear-gradient(180deg,#f3d27a,#c9a227);border-radius:3px;font-size:10px;font-weight:700;padding:0 3px;margin-left:2px;vertical-align:1px}
+.sihua.ji{background:#b04a32;color:#f7ead0}
+.pfoot{margin-top:6px;padding-top:5px;border-top:1px dotted #5d4a16;color:#9a8a68;font-size:11px;line-height:1.6}
+.center{grid-column:2/4;grid-row:2/4;border:1.6px solid var(--gold);border-radius:10px;
+background:radial-gradient(circle at 50% 34%,#1d2760,#0a0f2e 78%);padding:14px 10px;text-align:center;
+display:flex;flex-direction:column;justify-content:center;gap:5px;
+box-shadow:inset 0 0 0 4px rgba(7,11,30,.55),inset 0 0 0 5px rgba(201,162,39,.35),inset 0 1px 0 rgba(255,240,200,.3)}
+.center .ct{font-size:21px;font-weight:900;letter-spacing:.22em;text-indent:.22em;-webkit-text-stroke:.4px rgba(74,50,5,.7);filter:drop-shadow(0 1.5px 0 #543d0a) drop-shadow(0 3px 5px rgba(0,0,0,.6))}
+.center .cl{font-size:13px;color:#cbbd97;line-height:1.7}
+.center .cl b{color:#f6ead0}
+h2{font-size:23px;font-weight:900;letter-spacing:.1em;margin:2px 0 14px;padding-bottom:10px;
+border-bottom:1px solid rgba(201,162,39,.45);
+background:linear-gradient(180deg,#fff3c4,#eec95e 45%,#b8860f 55%,#f2d276 78%,#caa02f);
+-webkit-background-clip:text;background-clip:text;color:transparent;
+filter:drop-shadow(0 2px 0 rgba(61,42,5,.9)) drop-shadow(0 4px 7px rgba(0,0,0,.55))}
+h3{color:#e3bc4e;font-size:16px;letter-spacing:.06em;margin:18px 0 6px}
+p{line-height:1.9;color:#dccfa9;margin:8px 0;letter-spacing:.02em}
+.term{color:#b3a078;font-size:13px;line-height:1.8}
+.kw{display:inline-block;border:1px solid var(--gold);color:#f3d27a;border-radius:99px;padding:4px 14px;margin:4px;background:rgba(10,15,44,.55);box-shadow:inset 0 1px 0 rgba(255,240,200,.25)}
+.pat{border:1px solid #5d4a16;border-radius:12px;padding:12px 14px;margin:10px 0;background:linear-gradient(180deg,#0b1233,#070c24);box-shadow:inset 0 1px 0 rgba(255,240,200,.14)}
+.pat b{color:#f3d27a}
 .locked{filter:blur(5px);pointer-events:none;user-select:none}
-.note{font-size:12px;color:#8a7a5c;line-height:1.7;text-align:center}
-.score{display:flex;align-items:center;gap:10px;margin:8px 0}.score span{width:64px}
-.bar{flex:1;height:10px;background:#2a2114;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#8a6d1f,#f3d27a)}
+.note{font-size:12px;color:#9a8a68;line-height:1.75;text-align:center}
+.score{display:flex;align-items:center;gap:10px;margin:8px 0}.score span{width:76px}
+.bar{flex:1;height:10px;background:#141b45;border:1px solid rgba(201,162,39,.35);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#8a6d1f,#f3d27a)}
+#posterImg{width:100%;border-radius:12px;display:none;margin-top:12px;border:1.6px solid #8a6d1f;box-shadow:0 14px 32px rgba(0,0,0,.55)}
+/* 三方四正联动高亮 */
+.palace{cursor:pointer;position:relative;transition:box-shadow .18s,border-color .18s,opacity .18s}
+.palace:focus-visible{outline:2px solid #f3d27a;outline-offset:2px}
+.palace.sf-dim{opacity:.42}
+.palace.sf-self{border-color:#f3d27a;box-shadow:inset 0 0 0 2px #f3d27a,0 0 14px rgba(243,210,122,.4);opacity:1}
+.palace.sf-opp{border-color:#d0836f;box-shadow:inset 0 0 0 2px #d0836f;opacity:1}
+.palace.sf-tri{border-color:#7fa8c9;box-shadow:inset 0 0 0 2px #7fa8c9;opacity:1}
+.palace.pat-hl{outline:2px solid #9db87c;outline-offset:1px;opacity:1}
+.palace .sf-role{position:absolute;top:5px;right:5px;font-size:10px;font-weight:700;border-radius:4px;padding:1px 5px;color:#241a04;background:#f3d27a;z-index:1}
+.palace.sf-opp .sf-role{background:#d0836f;color:#fff3ec}
+.palace.sf-tri .sf-role{background:#7fa8c9;color:#0d1620}
+.sf-legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin:10px 0 0;font-size:12px;color:var(--mut)}
+.sf-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#sanfangDetail{margin-top:12px;border:1px solid #5d4a16;border-radius:12px;background:linear-gradient(180deg,#0b1233,#070c24);padding:13px 15px;box-shadow:inset 0 1px 0 rgba(255,240,200,.14)}
+#sanfangDetail h3{margin:0 0 8px}
+.sf-rows{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sf-row{border:1px solid #5d4a16;border-radius:10px;padding:8px 11px;font-size:13px;line-height:1.65;overflow-wrap:anywhere;background:rgba(6,10,32,.5)}
+.sf-row b{color:#f3d27a}.sf-row .role{font-size:11px;border:1px solid var(--gold);color:#f3d27a;border-radius:4px;padding:0 5px;margin-right:6px}
+.sf-row.opp .role{border-color:#d0836f;color:#e8a48f}.sf-row.tri .role{border-color:#7fa8c9;color:#a9c8e2}
+/* 三层评分卡 */
+.score-layers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.score-layer{border:1px solid #5d4a16;border-radius:12px;background:linear-gradient(180deg,#0b1233,#070c24);padding:14px 15px;min-width:0;box-shadow:inset 0 1px 0 rgba(255,240,200,.16)}
+.score-layer .sl-title{color:#f3d27a;font-weight:900;font-size:17px;letter-spacing:.08em}
+.score-layer .sl-sub{color:#9a8a68;font-size:12px;line-height:1.6;margin:2px 0 10px;overflow-wrap:anywhere}
+.score-layer .score{margin:10px 0}.score-layer .score span{width:52px;font-size:13px;flex:none}
+.score-layer .score b{width:30px;text-align:right;flex:none}
+.bar.cost i{background:linear-gradient(90deg,#8a4a32,#d0836f)}
+.bar.overall{height:13px}.bar.overall i{background:linear-gradient(90deg,#7fae6d,#f3d27a)}
+.score-model{margin-top:14px;border:1px dashed #6b5518;border-radius:12px;padding:10px 14px;background:rgba(6,10,32,.6)}
+.score-model summary{cursor:pointer;color:#e3bc4e;font-size:14px;font-weight:700}
+.score-model p{font-size:13px}
+.score-disclaimer{margin-top:12px;border-left:4px solid #b04a32;background:rgba(60,26,18,.45);border-radius:0 10px 10px 0;padding:10px 13px;font-size:13px;line-height:1.8;color:#e8d2ac}
+/* 格局徽章墙 */
+.pat-wall{display:flex;flex-wrap:wrap;gap:9px}
+.pat-badge{width:auto;margin:0;padding:9px 16px;border-radius:99px;border:1.6px solid var(--gold);
+background:linear-gradient(180deg,#141c4d,#0a0f2e);color:#f3d27a;font-size:15px;font-weight:700;font-family:inherit;
+box-shadow:inset 0 1px 0 rgba(255,240,200,.3),0 6px 14px rgba(0,0,0,.45)}
+.pat-badge::before{content:"✦ ";color:#9db87c}
+.pat-badge:hover{border-color:#f3d27a}
+.pat-badge.active{background:linear-gradient(180deg,#e3bc4e,#a97b14);color:#241a04}
+.pat-badge.active::before{color:#241a04}
+#patternDetail{margin-top:12px}
+#patternDetail .pat{margin:0}
+.pat-palaces{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.pat-palaces .pp{font-size:12px;border:1px solid #9db87c;color:#b7cf9a;border-radius:99px;padding:2px 10px}
+.pat-view{width:auto;margin:10px 0 0;padding:8px 16px;font-size:14px}
+@media(max-width:560px){.palace{min-height:104px;padding:6px;font-size:12px}.major{font-size:14px}.center .ct{font-size:16px}.center .cl{font-size:11px}.card{padding:15px}
+.hero-frame{padding:24px 13px 22px}
+.score-layers{grid-template-columns:1fr}.sf-rows{grid-template-columns:1fr}.pat-badge{font-size:14px;padding:8px 13px}
+.palace .sf-role{top:auto;bottom:5px}}
 </style></head><body><div class="wrap">
-<div class="hero"><div class="sub">趣味测试 · 深度解析</div>
-<h1>紫微斗数命盘报告</h1>
-<p>发现你命宫里住着哪颗主星<br>十四主星 · 十二宫 · 四化飞星，一次看清性格、事业、财运与感情的底盘</p></div>
+<div class="hero-frame"><span class="spark" style="top:12%;left:6%">+</span><span class="spark" style="top:26%;right:7%">+</span><span class="spark" style="top:52%;left:4%">+</span><span class="spark" style="top:64%;right:5%">+</span><span class="spark" style="bottom:9%;left:9%">+</span><span class="spark" style="bottom:16%;right:10%">+</span><div class="hero-eyebrow">趣味测试 · 深度解析</div><div class="star-cards"><div class="star-card c1"><svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#e9cd7e" stroke-width="1.8" stroke-linecap="round"><line x1="84" y1="50" x2="93" y2="50"/><line x1="79.4" y1="67" x2="87.2" y2="71.5"/><line x1="67" y1="79.4" x2="71.5" y2="87.2"/><line x1="50" y1="84" x2="50" y2="93"/><line x1="33" y1="79.4" x2="28.5" y2="87.2"/><line x1="20.6" y1="67" x2="12.8" y2="71.5"/><line x1="16" y1="50" x2="7" y2="50"/><line x1="20.6" y1="33" x2="12.8" y2="28.5"/><line x1="33" y1="20.6" x2="28.5" y2="12.8"/><line x1="50" y1="16" x2="50" y2="7"/><line x1="67" y1="20.6" x2="71.5" y2="12.8"/><line x1="79.4" y1="33" x2="87.2" y2="28.5"/></g><circle cx="50" cy="50" r="31" fill="none" stroke="#e9cd7e" stroke-width="1.8"/><circle cx="50" cy="39" r="12.5" fill="#070b1e"/><path d="M15 88 C15 66 31 55 50 55 C69 55 85 66 85 88 Z" fill="#070b1e"/></svg><div class="sname">紫微</div><div class="stag">主心骨</div><span class="dia"></span></div><div class="star-card c2"><svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#e9cd7e" stroke-width="1.8" stroke-linecap="round"><line x1="84" y1="50" x2="93" y2="50"/><line x1="79.4" y1="67" x2="87.2" y2="71.5"/><line x1="67" y1="79.4" x2="71.5" y2="87.2"/><line x1="50" y1="84" x2="50" y2="93"/><line x1="33" y1="79.4" x2="28.5" y2="87.2"/><line x1="20.6" y1="67" x2="12.8" y2="71.5"/><line x1="16" y1="50" x2="7" y2="50"/><line x1="20.6" y1="33" x2="12.8" y2="28.5"/><line x1="33" y1="20.6" x2="28.5" y2="12.8"/><line x1="50" y1="16" x2="50" y2="7"/><line x1="67" y1="20.6" x2="71.5" y2="12.8"/><line x1="79.4" y1="33" x2="87.2" y2="28.5"/></g><circle cx="50" cy="50" r="31" fill="none" stroke="#e9cd7e" stroke-width="1.8"/><circle cx="50" cy="39" r="12.5" fill="#070b1e"/><path d="M15 88 C15 66 31 55 50 55 C69 55 85 66 85 88 Z" fill="#070b1e"/></svg><div class="sname">天机</div><div class="stag">点子王</div><span class="dia"></span></div><div class="star-card c3"><svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#e9cd7e" stroke-width="1.8" stroke-linecap="round"><line x1="84" y1="50" x2="93" y2="50"/><line x1="79.4" y1="67" x2="87.2" y2="71.5"/><line x1="67" y1="79.4" x2="71.5" y2="87.2"/><line x1="50" y1="84" x2="50" y2="93"/><line x1="33" y1="79.4" x2="28.5" y2="87.2"/><line x1="20.6" y1="67" x2="12.8" y2="71.5"/><line x1="16" y1="50" x2="7" y2="50"/><line x1="20.6" y1="33" x2="12.8" y2="28.5"/><line x1="33" y1="20.6" x2="28.5" y2="12.8"/><line x1="50" y1="16" x2="50" y2="7"/><line x1="67" y1="20.6" x2="71.5" y2="12.8"/><line x1="79.4" y1="33" x2="87.2" y2="28.5"/></g><circle cx="50" cy="50" r="31" fill="none" stroke="#e9cd7e" stroke-width="1.8"/><circle cx="50" cy="39" r="12.5" fill="#070b1e"/><path d="M15 88 C15 66 31 55 50 55 C69 55 85 66 85 88 Z" fill="#070b1e"/></svg><div class="sname">太阳</div><div class="stag">发光体</div><span class="dia"></span></div><div class="star-card c4"><svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#e9cd7e" stroke-width="1.8" stroke-linecap="round"><line x1="84" y1="50" x2="93" y2="50"/><line x1="79.4" y1="67" x2="87.2" y2="71.5"/><line x1="67" y1="79.4" x2="71.5" y2="87.2"/><line x1="50" y1="84" x2="50" y2="93"/><line x1="33" y1="79.4" x2="28.5" y2="87.2"/><line x1="20.6" y1="67" x2="12.8" y2="71.5"/><line x1="16" y1="50" x2="7" y2="50"/><line x1="20.6" y1="33" x2="12.8" y2="28.5"/><line x1="33" y1="20.6" x2="28.5" y2="12.8"/><line x1="50" y1="16" x2="50" y2="7"/><line x1="67" y1="20.6" x2="71.5" y2="12.8"/><line x1="79.4" y1="33" x2="87.2" y2="28.5"/></g><circle cx="50" cy="50" r="31" fill="none" stroke="#e9cd7e" stroke-width="1.8"/><circle cx="50" cy="39" r="12.5" fill="#070b1e"/><path d="M15 88 C15 66 31 55 50 55 C69 55 85 66 85 88 Z" fill="#070b1e"/></svg><div class="sname">武曲</div><div class="stag">行动派</div><span class="dia"></span></div><div class="star-card c5"><svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#e9cd7e" stroke-width="1.8" stroke-linecap="round"><line x1="84" y1="50" x2="93" y2="50"/><line x1="79.4" y1="67" x2="87.2" y2="71.5"/><line x1="67" y1="79.4" x2="71.5" y2="87.2"/><line x1="50" y1="84" x2="50" y2="93"/><line x1="33" y1="79.4" x2="28.5" y2="87.2"/><line x1="20.6" y1="67" x2="12.8" y2="71.5"/><line x1="16" y1="50" x2="7" y2="50"/><line x1="20.6" y1="33" x2="12.8" y2="28.5"/><line x1="33" y1="20.6" x2="28.5" y2="12.8"/><line x1="50" y1="16" x2="50" y2="7"/><line x1="67" y1="20.6" x2="71.5" y2="12.8"/><line x1="79.4" y1="33" x2="87.2" y2="28.5"/></g><circle cx="50" cy="50" r="31" fill="none" stroke="#e9cd7e" stroke-width="1.8"/><circle cx="50" cy="39" r="12.5" fill="#070b1e"/><path d="M15 88 C15 66 31 55 50 55 C69 55 85 66 85 88 Z" fill="#070b1e"/></svg><div class="sname">天同</div><div class="stag">乐天派</div><span class="dia"></span></div></div><div><span class="hero-capsule">发现你性格深处的星辰原型</span></div><h1><span class="t1 gold3d">星盘性格图鉴</span><span class="t2 gold3d">测试报告</span></h1><div class="hero-sub">十四主星 · 十二宫 · 六维性格分布</div><button type="button" class="cta" onclick="document.getElementById('formCard').scrollIntoView({behavior:'smooth',block:'start'})">立即测试 →</button><div class="sell-grid"><div class="sell"><b>多维测试</b><span>生日排盘</span></div><div class="sell"><b>深度解析</b><span>主星原型</span></div><div class="sell"><b>性格洞察</b><span>六维分布</span></div><div class="sell"><b>成长建议</b><span>行动清单</span></div></div><p class="hero-note">传统文化科普 · 性格趣味探索 · 仅供娱乐参考</p></div>
 
-<div class="card" id="formCard">
-<label>出生日期（公历）</label><input type="date" id="birth" value="1995-06-15">
-<div class="row"><div><label>出生时辰</label><select id="hour"></select></div>
-<div><label>性别</label><select id="gender"><option value="female">女</option><option value="male">男</option></select></div></div>
-<p class="note">按公历填写即可，系统自动换算农历排盘（正月初一换年，闰月月中分界）。时辰不确定时，命宫可能偏移，结果请保守参考。出生信息只在你的手机本地计算，不上传。</p>
-<button onclick="run(false)">立即排盘 · 免费看命宫</button>
+<div class="card" id="formCard"><h2>输入出生信息 · 开始排盘</h2>
+<div class="row">
+<div><label>出生日期（公历）</label><input type="date" id="birth" value="1995-06-15"></div>
+<div><label>出生时间（精确到分）</label><input type="time" id="birthTime" value="12:30"></div>
+<div><label>性别</label><select id="gender"><option value="female">女</option><option value="male">男</option></select></div>
+</div>
+<div class="row">
+<div><label>出生城市（用于真太阳时校正）</label><select id="city"></select></div>
+<div><label>闰月处理</label><select id="leapOpt">
+<option value="mid" selected>月中分界（默认：十五前归本月，十六起归下月）</option>
+<option value="ben">闰月归本月</option><option value="xia">闰月归下月</option></select></div>
+<div><label>早晚子时</label><select id="ziOpt">
+<option value="same" selected>晚子时（23–24点）算当日（默认）</option>
+<option value="next">晚子时算次日（换日）</option></select></div>
+</div>
+<label class="switch"><input type="checkbox" id="solarOn" checked>真太阳时校正（按出生地经度与均时差修正钟表时间）</label>
+<div id="solarNote">填写出生日期与时间后，这里显示校正结果。</div>
+<p class="note">按公历填写，系统自动换算农历排盘（正月初一换年）。出生信息只在你的设备本地计算，不上传。</p>
+<button onclick="run(false)">立即排盘 · 免费看命盘</button>
 <button class="ghost" onclick="run(true)">演示模式（示例命盘）</button>
 </div>
 
 <div id="result" style="display:none">
-<div class="card"><h2 id="chartTitle">命盘</h2><div class="grid" id="grid"></div>
+<div class="card"><h2 id="chartTitle">十二宫命盘</h2><div class="grid" id="grid"></div>
+<div class="sf-legend"><span><i style="background:#f3d27a"></i>本宫</span><span><i style="background:#d0836f"></i>对宫</span><span><i style="background:#7fa8c9"></i>三合两宫</span><span>点任意宫格，看它的三方四正联动</span></div>
+<div id="sanfangDetail"></div>
 <p class="note" id="chartMeta"></p></div>
+<div class="card"><h2>三层评分 · 本命 / 大限 / 流年</h2><div id="scoreLayers"></div>
+<details class="score-model"><summary>评分模型说明（点开看算法）</summary><p id="scoreModel"></p></details>
+<div class="score-disclaimer">声明：本评分为传统文化娱乐研究模型，分数只反映盘面星曜配置在本模型下的相对强弱，<b>评分支持娱乐研究，不代表真实事件概率</b>，不预示吉凶成败，不构成任何人生决策依据。代价分越高表示模型中的摩擦项越多，并非越好。</div></div>
 <div class="card"><h2>你的主星原型</h2><div id="archetype"></div><div id="keywords"></div></div>
-<div class="card"><h2>六维分布图</h2><div id="radar"></div></div>
+<div class="card"><h2>格局识别</h2><div class="pat-wall" id="patternNames"></div><div id="patternDetail"></div>
+<p class="note">点格局徽章展开判据与解读，相关宫位会在上方命盘中以绿色高亮。</p></div>
+<div class="card"><h2>六维分布图</h2><div id="radar"></div>
+<p class="note">六维为盘面星曜配置的相对倾向指数（吉煞与四化加权），只作性格图鉴式的对照参考。</p></div>
+
+<div class="card" id="posterCard"><h2>专业命盘长图海报</h2>
+<p>国风长图一图看全：十二宫盘面、主星格局、大限流年要点与逐宫要点，可保存分享。免费版带水印、下半遮罩；解锁后生成 2160 宽高清无水印 PNG。</p>
+<button id="posterBtn">生成命盘长图</button>
+<img id="posterImg" alt="命盘长图海报预览">
+<button id="posterDl" disabled>下载长图 PNG</button>
+<p class="note" id="posterNote"></p></div>
+
 <div class="card" id="unlockCard"><h2>解锁完整报告</h2>
-<p>完整报告含：财帛宫财运底盘、官禄宫事业打法、夫妻宫感情模式、迁移宫贵人与远方、福德宫精神世界、四化落点解读、大限节奏与行动建议。</p>
+<p>完整报告含：格局判定逐条（判据＋白话）、三方四正会照、命宫身宫星情、十二宫逐宫解读（术语＋白话，含飞化自化与化忌落宫）、大限小限流年流月、四化总览，并解锁高清无水印长图。</p>
 <label>授权码</label><input id="code" placeholder="ZIWEI-XXXX-XXXX" autocomplete="off">
 <button onclick="unlock()">输入授权码解锁</button>
 <p class="note" id="unlockMsg">购买后私信发送授权码，24小时内发货。</p></div>
 <div class="card locked" id="fullReport"><h2>完整报告</h2><div id="fullBody"></div></div>
-<p class="note">本报告基于紫微斗数传统体系的娱乐化解读，仅供自我探索与娱乐参考，不构成医疗、投资、婚恋等人生决策建议，不承诺改运效果。排盘口径：农历正月初一换年。</p>
+<p class="note">本页为紫微斗数传统文化的科普与性格图鉴式娱乐解读，内容为原创通识整理，仅供自我探索与娱乐参考，不构成医疗、投资、婚恋等人生决策建议，不作命运断言，不承诺任何效果。排盘口径：农历正月初一换年。</p>
 </div></div>
 <script src="ziwei.js"></script><script src="codes.js"></script>
 <script>
 const HOURS=['子时 23-01','丑时 01-03','寅时 03-05','卯时 05-07','辰时 07-09','巳时 09-11','午时 11-13','未时 13-15','申时 15-17','酉时 17-19','戌时 19-21','亥时 21-23'];
-document.getElementById('hour').innerHTML=HOURS.map((h,i)=>`<option value="${i}"${i===6?' selected':''}>${h}</option>`).join('');
+const CITIES=[['芒市',98.58],['昆明',102.71],['重庆',106.55],['成都',104.07],['北京',116.40],['上海',121.47],['广州',113.26],['深圳',114.06],['西安',108.94],['武汉',114.30],['长沙',112.94],['南昌',115.86],['贵阳',106.63],['拉萨',91.10],['乌鲁木齐',87.62],['哈尔滨',126.63],['沈阳',123.43],['天津',117.20],['南京',118.80],['杭州',120.21],['福州',119.30],['济南',117.12],['郑州',113.65],['合肥',117.28],['石家庄',114.51],['太原',112.55],['呼和浩特',111.75],['南宁',108.37],['海口',110.32],['兰州',103.83],['银川',106.23],['西宁',101.78],['香港',114.17],['台北',121.56]];
+const citySel=document.getElementById('city');
+citySel.innerHTML=CITIES.map(([n,lon],i)=>`<option value="${lon}"${n==='昆明'?' selected':''}>${n}（东经 ${lon.toFixed(2)}°）</option>`).join('');
 const STAR_INFO={
  '紫微':['帝王星 · 统御型','天生带气场，习惯站在全局看问题，要面子也重格局。适合做决策者、负责人，忌事事亲力亲为把自己累垮。','统御,格局,贵气'],
  '天机':['智多星 · 策略型','脑子转得快，点子多、变化快，擅长策划与分析。想太多是软肋，定了就别反复改。','机变,策划,聪慧'],
@@ -73,94 +259,589 @@ const STAR_INFO={
  '天梁':['荫星 · 守护型','老成持重，有长辈缘，遇事能化险为夷，适合医疗、教育、顾问类。别把所有人的事都扛上身。','荫庇,守护,长辈缘'],
  '七杀':['将星 · 开创型','独立果决，不服管，越是难局越兴奋，适合创业与攻坚。锋芒太露易招小人，学会藏锋。','开创,果决,独立'],
  '破军':['耗星 · 变革型','天生不走寻常路，破旧立新，人生几起几落但每次都升级。先想清楚再掀桌子，代价更小。','变革,突破,起伏']};
+const AUX_INFO={'左辅':'助力星，主得人帮衬','右弼':'助力星，主暗中有人托底','文昌':'文书星，主考试文书与条理','文曲':'才艺星，主口才文采与异路功名','禄存':'禄星，主稳定收入与积蓄','天魁':'贵人星，主明面贵人','天钺':'贵人星，主暗中贵人','天马':'驿马星，主走动、变动与远方机会','擎羊':'煞星，主冲劲与摩擦，宜化为执行力','陀罗':'煞星，主拖延纠缠，宜设截止日','火星':'煞星，主爆发力与急躁','铃星':'煞星，主暗劲与闷气','地空':'煞星，主想法落空，宜落到实处','地劫':'煞星，主计划外支出，宜留预算'};
 const PALACE_INFO={
- '财帛':'财运底盘','官禄':'事业打法','夫妻':'感情模式','迁移':'贵人与远方','福德':'精神世界','命宫':'性格底盘','田宅':'家宅与不动产','交友':'人脉圈层'};
-let chart=null;
+ '命宫':['性格底盘','先天性格与人生主轴'], '兄弟':['手足与合伙','与兄弟姐妹、合伙人的相处模式'],
+ '夫妻':['感情模式','亲密关系里的相处方式'], '子女':['子女与作品','与晚辈、作品、投资产出的关系'],
+ '财帛':['财运底盘','赚钱方式与金钱观'], '疾厄':['健康底盘','体质倾向与压力出口'],
+ '迁移':['贵人与远方','外出、异地与外界机缘'], '交友':['人脉圈层','朋友、下属与社群关系'],
+ '官禄':['事业打法','职业倾向与做事风格'], '田宅':['家宅与不动产','居住环境与固定资产观念'],
+ '福德':['精神世界','享受、福分与内心状态'], '父母':['长辈与文书','与父母长辈、上司及文书的关系']};
+let chart=null,unlocked=false,posterCanvas=null,birthCtx=null;
+const $=id=>document.getElementById(id);
 function solarToLunar(y,m,d){
   const dt=new Date(Date.UTC(y,m-1,d,12));
   const parts=new Intl.DateTimeFormat('zh-u-ca-chinese',{timeZone:'UTC',year:'numeric',month:'long',day:'numeric'}).formatToParts(dt);
   const get=t=>parts.find(p=>p.type===t)?.value;
   const ly=parseInt(get('relatedYear')||get('year'));
-  let ms=get('month'), leap=ms.includes('闰'); ms=ms.replace('闰','');
+  let ms=get('month')||'',isLeap=ms.includes('闰');ms=ms.replace('闰','');
   const months={'正月':1,'二月':2,'三月':3,'四月':4,'五月':5,'六月':6,'七月':7,'八月':8,'九月':9,'十月':10,'冬月':11,'十一月':11,'腊月':12,'十二月':12};
   const days={'初一':1,'初二':2,'初三':3,'初四':4,'初五':5,'初六':6,'初七':7,'初八':8,'初九':9,'初十':10,'十一':11,'十二':12,'十三':13,'十四':14,'十五':15,'十六':16,'十七':17,'十八':18,'十九':19,'二十':20,'廿一':21,'廿二':22,'廿三':23,'廿四':24,'廿五':25,'廿六':26,'廿七':27,'廿八':28,'廿九':29,'三十':30};
-  let lm=months[ms], ld=days[get('day')]||parseInt(get('day'));
-  if(leap&&ld>15){lm++; if(lm>12){lm=1; return{lunarYear:ly+1,month:lm,day:ld};}}
-  return{lunarYear:ly,month:lm,day:ld};
+  return{lunarYear:ly,month:months[ms],day:days[get('day')]||parseInt(get('day')),isLeap};
 }
-function palace(name){return chart.palaces.find(p=>p.name===name);}
-function mainStars(p){return p.stars.filter(s=>s.kind==='major');}
-function starText(p){const ms=mainStars(p);return ms.length?ms.map(s=>s.name+(s.sihua?'化'+s.sihua:'')).join('、'):'空宫（借对宫'+mainStars(chart.palaces.find(x=>x.branch===(p.branch+6)%12)).map(s=>s.name).join('、')+'）';}
+function applyLeap(lunar,opt){
+  if(!lunar.isLeap)return{...lunar,leapNote:''};
+  const shift=opt==='xia'||(opt==='mid'&&lunar.day>15);
+  if(!shift)return{...lunar,leapNote:`出生于闰${lunar.month}月，按所选口径归本月排盘`};
+  let m=lunar.month+1,y=lunar.lunarYear;if(m>12){m=1;y++;}
+  return{lunarYear:y,month:m,day:lunar.day,isLeap:true,leapNote:`出生于闰${lunar.month}月，按所选口径归下月（${m}月）排盘`};
+}
+function equationOfTime(date){ // 均时差近似(分钟)
+  const start=Date.UTC(date.getUTCFullYear(),0,0);
+  const N=Math.floor((Date.UTC(date.getUTCFullYear(),date.getUTCMonth(),date.getUTCDate())-start)/864e5);
+  const B=2*Math.PI*(N-81)/364;
+  return 9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B);
+}
+function hourBranch(h){return Math.floor(((h+1)%24)/2);}
+function fmtTime(dt){return String(dt.getUTCHours()).padStart(2,'0')+':'+String(dt.getUTCMinutes()).padStart(2,'0');}
+function computeInput(){
+  const v=$('birth').value,t=$('birthTime').value||'12:00';
+  if(!v)return null;
+  const[y,m,d]=v.split('-').map(Number),[hh,mm]=t.split(':').map(Number);
+  const lon=parseFloat(citySel.value),cityName=CITIES.find(c=>c[1]===lon)?.[0]||'';
+  let dt=new Date(Date.UTC(y,m-1,d,hh,mm));
+  const rawBranch=hourBranch(hh);
+  let offset=0,eot=0,lonMin=0;
+  if($('solarOn').checked){
+    lonMin=(lon-120)*4;eot=equationOfTime(dt);offset=lonMin+eot;
+    dt=new Date(dt.getTime()+offset*60000);
+  }
+  let ziNote='';
+  if(dt.getUTCHours()===23&&$('ziOpt').value==='next'){
+    dt=new Date(dt.getTime()+3600e3);ziNote='晚子时按所选口径换日，日期顺延一天排盘。';
+  }else if(dt.getUTCHours()===23)ziNote='晚子时按所选口径算当日。';
+  const branch=hourBranch(dt.getUTCHours());
+  const lunarRaw=solarToLunar(dt.getUTCFullYear(),dt.getUTCMonth()+1,dt.getUTCDate());
+  const lunar=applyLeap(lunarRaw,$('leapOpt').value);
+  return{dt,branch,rawBranch,lunar,lunarRaw,offset,lonMin,eot,cityName,lon,ziNote,
+    gender:$('gender').value,solarOn:$('solarOn').checked,clock:t};
+}
+function refreshSolarNote(){
+  const c=computeInput(),el=$('solarNote');
+  if(!c){el.textContent='填写出生日期与时间后，这里显示校正结果。';return;}
+  const changed=c.branch!==c.rawBranch;
+  el.innerHTML=c.solarOn
+    ?`真太阳时校正：${c.cityName}东经 ${c.lon.toFixed(2)}°，经度差 ${c.lonMin>=0?'+':''}${c.lonMin.toFixed(0)} 分钟，均时差 ${c.eot>=0?'+':''}${c.eot.toFixed(1)} 分钟，合计 ${c.offset>=0?'+':''}${c.offset.toFixed(0)} 分钟。<br>`+
+     `钟表时间 ${c.clock}（${HOURS[c.rawBranch]}）→ 校正后 ${fmtTime(c.dt)}（${HOURS[c.branch]}）${changed?'，<b style="color:#f3d27a">时辰已变化，命宫随之不同，请以校正后为准</b>':'，时辰不变'}。`+
+     (c.lunar.leapNote?'<br>'+c.lunar.leapNote+'。':'')+(c.ziNote?'<br>'+c.ziNote:'')
+    :`真太阳时校正已关闭：直接按钟表时间 ${c.clock}（${HOURS[c.branch]}）排盘。`+
+     (c.lunar.leapNote?'<br>'+c.lunar.leapNote+'。':'')+(c.ziNote?'<br>'+c.ziNote:'');
+}
+['birth','birthTime','city','leapOpt','ziOpt','solarOn','gender'].forEach(id=>$(id).addEventListener('change',refreshSolarNote));
+refreshSolarNote();
+// ===== 盘面数据辅助(对引擎新字段做防御) =====
+function palaces(){return chart?.palaces||[];}
+function palace(name){return palaces().find(p=>p.name===name);}
+function byBranch(b){return palaces().find(p=>p.branch===((b%12)+12)%12);}
+function starsOf(p){return p?.stars||[];}
+function mainStars(p){return starsOf(p).filter(s=>s.kind==='major');}
+function opp(p){return byBranch((p?.branch??0)+6);}
+function starText(p){
+  const ms=mainStars(p);
+  if(ms.length)return ms.map(s=>s.name+(s.sihua?'化'+s.sihua:'')).join('、');
+  const om=mainStars(opp(p));
+  return '空宫（借对宫'+(om.map(s=>s.name).join('、')||'无主星')+'）';
+}
+function leadStar(p){return mainStars(p)[0]?.name||mainStars(opp(p))[0]?.name||null;}
+function sihuaOfPalace(p){return starsOf(p).filter(s=>s.sihua);}
+function feihuaOf(p){return p?.feihua||[];}
+function zihuaOf(p){return p?.zihua||[];}
+function ageNow(){return new Date().getFullYear()-(birthCtx?.lunar?.lunarYear||new Date().getFullYear())+1;}
+function curDaxian(){
+  const h=chart?.horoscope?.daxian;
+  if(h)return{palace:h.palace,range:h.range,stem:h.stem,sihua:h.sihua};
+  const age=ageNow(),p=palaces().find(x=>x.daxian&&age>=x.daxian[0]&&age<=x.daxian[1]);
+  return p?{palace:p.name,range:p.daxian,stem:(p.gz||'')[0]}:null;
+}
+function curLiunian(){
+  const h=chart?.horoscope?.liunian;
+  if(h)return h;
+  const y=new Date().getFullYear(),st=(y-4)%10,br=(y-4)%12;
+  return{year:y,gz:STEMS[st]+BRANCHES[br],palace:byBranch(br)?.name};
+}
+function doujunText(){const d=chart?.doujun;if(d==null||d==='')return '';return typeof d==='number'?BRANCHES[d%12]:d;}
+function yinYang(){
+  const st=STEMS.indexOf((chart?.yearGZ||'')[0]);
+  const yang=st>=0&&st%2===0;
+  return(yang?'阳':'阴')+(birthCtx?.gender==='male'?'男':'女');
+}
 function score(name){
   const p=palace(name);let s=62;
-  p.stars.forEach(st=>{if(st.kind==='lucky')s+=6;if(st.kind==='sha')s-=5;
+  starsOf(p).forEach(st=>{if(st.kind==='lucky')s+=6;if(st.kind==='sha')s-=5;
     if(st.sihua==='禄')s+=14;if(st.sihua==='权')s+=10;if(st.sihua==='科')s+=8;if(st.sihua==='忌')s-=12;});
   if(mainStars(p).length)s+=6;
   return Math.max(38,Math.min(98,s));
 }
-function run(demo){
-  let lunar,hour,gender;
-  if(demo){lunar={lunarYear:1995,month:5,day:18};hour=6;gender='female';}
-  else{
-    const v=document.getElementById('birth').value; if(!v){alert('请先选出生日期');return;}
-    const[y,m,d]=v.split('-').map(Number); lunar=solarToLunar(y,m,d);
-    hour=+document.getElementById('hour').value; gender=document.getElementById('gender').value;
-  }
-  chart=castChart({lunarYear:lunar.lunarYear,month:lunar.month,day:lunar.day,hour,gender});
-  document.getElementById('result').style.display='block';
-  const order=[5,6,7,8,4,-1,-1,9,3,-1,-1,10,2,1,0,11]; // 4x4盘面按地支位:巳午未申/辰酉/卯戌/寅丑子亥
-  document.getElementById('grid').innerHTML=order.map(b=>{
-    if(b<0)return '<div></div>';
-    const p=chart.palaces.find(x=>x.branch===b);
-    return `<div class="palace${p.name==='命宫'?' ming':''}"><b>${p.name}</b>${p.isShen?' ·身':''} <span class="gz">${p.gz}</span><br>`+
-      p.stars.map(s=>`<span class="star ${s.kind}">${s.name}${s.sihua?`<span class="sihua">化${s.sihua}</span>`:''}</span>`).join('')+
-      `<br><span class="gz">大限${p.daxian[0]}-${p.daxian[1]}</span></div>`;}).join('');
-  document.getElementById('chartMeta').textContent=
-    `${chart.yearGZ}年 · 农历${lunar.month}月${lunar.day}日 · ${HOURS[hour]} · ${chart.juName} · 命宫在${BRANCHES[chart.mingBranch]} · 身宫在${BRANCHES[chart.shenBranch]}`;
-  const ming=palace('命宫'), ms=mainStars(ming);
-  const lead=ms[0]?.name||mainStars(chart.palaces.find(x=>x.branch===(ming.branch+6)%12))[0]?.name;
-  const info=STAR_INFO[lead];
-  document.getElementById('archetype').innerHTML=
-    `<p>你的命宫主星是 <b style="color:#f3d27a">${starText(ming)}</b>，原型：<b>${info[0]}</b></p><p>${info[1]}</p>`;
-  document.getElementById('keywords').innerHTML=info[2].split(',').map(k=>`<span class="kw">${k}</span>`).join('');
-  const dims=[['事业运','官禄'],['财运','财帛'],['感情运','夫妻'],['人缘','交友'],['健康底盘','疾厄'],['福德','福德']];
-  document.getElementById('radar').innerHTML=dims.map(([label,name])=>{
-    const s=score(name);return `<div class="score"><span>${label}</span><div class="bar"><i style="width:${s}%"></i></div><b>${s}</b></div>`;}).join('');
-  buildFull(lead);
-  document.getElementById('result').scrollIntoView({behavior:'smooth'});
+// 格局:优先引擎 patterns,缺失时本地按通识规则推导
+function getPatterns(){
+  if(chart?.patterns?.length)return chart.patterns.map(p=>({name:p.name,desc:p.desc||'',basis:p.basis||'',
+    palaces:p.palaces||p.palaceNames||null,branches:p.branches||null,stars:p.stars||null}));
+  const out=[],ming=palace('命宫'),ms=mainStars(ming).map(s=>s.name);
+  const tri=[ming,palace('财帛'),palace('官禄')].filter(Boolean);
+  const triStars=tri.flatMap(p=>mainStars(p).map(s=>s.name));
+  const has=(arr,...n)=>n.every(x=>arr.includes(x));
+  if(has(ms,'紫微','天府'))out.push({name:'紫府同宫',basis:'紫微、天府同坐命宫',desc:'统御与守成兼备，格局感与稳定性都强，适合坐镇一方、管人管钱。'});
+  if(has(triStars,'七杀','破军','贪狼'))out.push({name:'杀破狼',basis:'七杀、破军、贪狼会于命宫三方',desc:'开创型配置，不安于现状，靠变动与突破打开局面，宜主动求变而非被动挨打。'});
+  if(has(triStars,'天机','太阴','天同','天梁'))out.push({name:'机月同梁',basis:'天机、太阴、天同、天梁会于命宫三方',desc:'谋略与福分型配置，适合策划、幕僚与专业路线，靠脑子和人缘立身。'});
+  if(has(ms,'太阳','太阴'))out.push({name:'日月同宫',basis:'太阳、太阴同坐命宫',desc:'阴阳调和，外放与内敛兼具，适应力强，台前幕后都能切换。'});
+  if(has(ms,'武曲','天府'))out.push({name:'武府同宫',basis:'武曲、天府同坐命宫',desc:'财星与库星同宫，对钱敏感又守得住，适合财务、经营与实业。'});
+  if(has(ms,'廉贞','贪狼'))out.push({name:'廉贪同宫',basis:'廉贞、贪狼同坐命宫',desc:'魅力与才艺突出，社交场发光，宜把欲望导向专业与作品。'});
+  if(!ms.length)out.push({name:'命宫空宫借对宫',basis:'命宫无主星，借对宫'+starText(ming),desc:'性格弹性大、易受环境与身边人影响，借对宫之力反而路子更宽，宜多借势。'});
+  const ji=palaces().find(p=>starsOf(p).some(s=>s.sihua==='忌'));
+  if(ji)out.push({name:'化忌落'+ji.name+'宫',basis:'生年化忌入'+ji.name+'宫',desc:'这是你容易纠结、需要修的功课领域，慢一点、留余地，反而走得远。'});
+  const lu=palaces().find(p=>starsOf(p).some(s=>s.sihua==='禄'));
+  if(lu)out.push({name:'化禄落'+lu.name+'宫',basis:'生年化禄入'+lu.name+'宫',desc:'这是你相对顺风、容易得助的领域，值得主动投入时间与资源。'});
+  if(!out.length)out.push({name:'主星坐命·'+(ms[0]||'借对宫'),basis:'命宫主星'+starText(ming),desc:'以命宫主星性情为人生主轴，顺着性子做事效率最高。'});
+  return out;
 }
-function palaceReport(name){
-  const p=palace(name),ms=mainStars(p);
-  const desc=ms.length?ms.map(s=>`${s.name}（${STAR_INFO[s.name][0]}）${s.sihua?'，逢化'+s.sihua:''}`).join('、'):'空宫，借对宫之力，'+starText(p);
-  const lucky=p.stars.filter(s=>s.kind==='lucky').map(s=>s.name);
-  const sha=p.stars.filter(s=>s.kind==='sha').map(s=>s.name);
-  let tip='';
-  if(p.stars.some(s=>s.sihua==='禄'))tip='化禄落此宫，是你一生顺风顺水、容易得助的领域，值得主动投入。';
-  else if(p.stars.some(s=>s.sihua==='忌'))tip='化忌落此宫，是你容易纠结、需要修的功课，慢一点、留余地，反而走得远。';
-  else if(p.stars.some(s=>s.sihua==='权'))tip='化权落此宫，你在此领域有掌控欲也有执行力，适合主动争取话语权。';
-  else if(p.stars.some(s=>s.sihua==='科'))tip='化科落此宫，你在此领域容易得名声与贵人，适合走专业与口碑路线。';
-  return `<p><b style="color:#f3d27a">${name}宫 · ${PALACE_INFO[name]||''}</b>（${p.gz}，大限${p.daxian[0]}-${p.daxian[1]}岁）：主星${desc}。`+
-    (lucky.length?`吉星${lucky.join('、')}来助，`:'')+(sha.length?`煞星${sha.join('、')}同宫，做事多留一手，`:'')+tip+'</p>';
+function starHTML(s){
+  const bright=(s.brightness&&'庙旺利'.includes(s.brightness))?`<span class="bright">${s.brightness}</span>`:'';
+  const sh=s.sihua?`<span class="sihua${s.sihua==='忌'?' ji':''}">化${s.sihua}</span>`:'';
+  return`<span class="star ${s.kind}">${s.name}${bright}${sh}</span>`;
+}
+function palaceCell(p){
+  if(!p)return'<div class="palace"></div>';
+  const major=starsOf(p).filter(s=>s.kind==='major');
+  const lucky=starsOf(p).filter(s=>s.kind==='lucky');
+  const sha=starsOf(p).filter(s=>s.kind==='sha');
+  const adj=starsOf(p).filter(s=>s.kind==='adj');
+  const badges=(p.isLaiyin?'<span class="badge">来因</span>':'')+(p.isShen?'<span class="badge shen">身宫</span>':'');
+  const foot=[p.daxian?`大限 ${p.daxian[0]}–${p.daxian[1]}岁`:'',
+    p.changsheng?'长生·'+p.changsheng:''].filter(Boolean).join('　');
+  return`<div class="palace${p.name==='命宫'?' ming':''}" data-branch="${p.branch}" data-name="${p.name}" tabindex="0" role="button" aria-label="查看${p.name}宫三方四正">
+    <span class="pname">${p.name}</span>${badges} <span class="gz">${p.gz||''}</span><br>`+
+    (major.length?major.map(starHTML).join(''):'<span class="adj">空宫</span>')+'<br>'+
+    lucky.map(starHTML).join('')+sha.map(starHTML).join('')+
+    (adj.length?'<br>'+adj.map(starHTML).join(''):'')+
+    (foot?`<div class="pfoot">${foot}</div>`:'')+'</div>';
+}
+function centerCell(){
+  const dx=curDaxian(),ln=curLiunian();
+  const lines=[
+    chart?.mingZhu?`命主 <b>${chart.mingZhu}</b>`:'',
+    chart?.shenZhu?`身主 <b>${chart.shenZhu}</b>`:'',
+    doujunText()?`斗君 <b>${doujunText()}</b>`:''].filter(Boolean).join('　');
+  return`<div class="center"><div class="ct gold3d">星盘性格图鉴</div>
+    <div class="cl">${chart?.yearGZ||''}年 · ${chart?.juName||''} · ${yinYang()}</div>
+    ${lines?`<div class="cl">${lines}</div>`:''}
+    <div class="cl">命宫在${BRANCHES[chart?.mingBranch]||'—'} · 身宫在${BRANCHES[chart?.shenBranch]||'—'}</div>
+    ${dx?`<div class="cl">当前大限：<b>${dx.palace}宫</b>${dx.range?`（${dx.range[0]}–${dx.range[1]}岁）`:''}</div>`:''}
+    ${ln?`<div class="cl">当前流年：<b>${ln.year} ${ln.gz||''}</b>${ln.palace?` · 流年命宫在${ln.palace}宫`:''}</div>`:''}
+    <div class="cl" style="font-size:11px;color:#8a7a5c">海棠星盘 · 传统文化科普</div></div>`;
+}
+function renderChart(){
+  const order=[5,6,7,8,4,'C',9,3,10,2,1,0,11]; // 巳午未申/辰[中心]酉/卯[中心]戌/寅丑子亥
+  $('grid').innerHTML=order.map(b=>b==='C'?centerCell():palaceCell(byBranch(b))).join('');
+  const c=birthCtx;
+  $('chartMeta').textContent=
+    `${chart.yearGZ}年 · 农历${c.lunar.isLeap?'闰':''}${c.lunar.month}月${c.lunar.day}日 · ${HOURS[c.branch]}${c.solarOn?`（真太阳时 ${fmtTime(c.dt)}，${c.cityName}校正）`:''} · ${chart.juName} · 命宫在${BRANCHES[chart.mingBranch]} · 身宫在${BRANCHES[chart.shenBranch]}`+
+    (c.lunar.leapNote?' · '+c.lunar.leapNote:'');
+}
+// ===== 三层评分卡 / 格局徽章墙 / 三方四正联动 =====
+const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const palaceLabel=n=>n==='命宫'?n:n+'宫';
+const clamp100=v=>Math.max(0,Math.min(100,Math.round(Number(v)||0)));
+function scoreBar(label,val,cls){
+  const v=clamp100(val);
+  return`<div class="score"><span>${label}</span><div class="bar ${cls}" role="img" aria-label="${label} ${v} 分"><i style="width:${v}%"></i></div><b>${v}</b></div>`;
+}
+function renderScores(){
+  const sc=chart?.scores,box=$('scoreLayers');
+  if(!sc){box.innerHTML='<p class="term">评分数据暂不可用。</p>';$('scoreModel').textContent='';return;}
+  const dx=curDaxian(),ln=curLiunian();
+  const layers=[
+    ['本命','命宫三方四正四宫均值 · 先天底盘',sc.natal],
+    ['当前大限',dx?`${dx.palace}宫${dx.range?` · ${dx.range[0]}–${dx.range[1]}岁`:''} · 十年节奏`:'当值大限宫',sc.decadal],
+    ['当年流年',ln?`${ln.year} ${ln.gz||''}${ln.palace?` · 流年命宫在${ln.palace}宫`:''}`:'当年流年宫',sc.annual]];
+  box.innerHTML='<div class="score-layers">'+layers.map(([t,sub,s])=>
+    `<div class="score-layer"><div class="sl-title">${t}</div><div class="sl-sub">${esc(sub)}</div>`+
+    (s?scoreBar('能量分',s.energy,'')+scoreBar('代价分',s.cost,'cost')+scoreBar('综合分',s.overall,'overall')
+      :'<p class="term">该层数据缺失</p>')+'</div>').join('')+'</div>';
+  $('scoreModel').textContent=sc.model||'模型说明暂缺。';
+}
+// 格局相关宫位:引擎若给 palaces/branches/stars 直接用;否则从名称/判据/解读推导
+function patternBranches(pat){
+  const set=new Set();
+  (pat.branches||[]).forEach(b=>set.add(((b%12)+12)%12));
+  (pat.palaces||[]).forEach(n=>{const p=palace(n);if(p)set.add(p.branch);});
+  (pat.stars||[]).forEach(n=>{const p=palaces().find(x=>starsOf(x).some(s=>s.name===n));if(p)set.add(p.branch);});
+  if(set.size)return[...set];
+  const text=[pat.name,pat.basis,pat.desc].join(' ');
+  palaces().forEach(p=>{if(text.includes(p.name))set.add(p.branch);});
+  const starNames=[...new Set(palaces().flatMap(p=>starsOf(p).map(s=>s.name)))];
+  starNames.forEach(n=>{if(text.includes(n)){
+    palaces().filter(p=>starsOf(p).some(s=>s.name===n)).forEach(p=>set.add(p.branch));}});
+  if(/三方四正|会照|朝垣|夹命|拱主|暗拱|交驰/.test(text))
+    sanfangOf(chart.mingBranch).forEach(x=>set.add(x.branch));
+  if(/命宫|坐命/.test(text)&&chart.mingBranch!=null)set.add(chart.mingBranch);
+  return[...set];
+}
+let activePattern=-1;
+function renderPatterns(){
+  const pats=getPatterns();activePattern=-1;
+  $('patternDetail').innerHTML='';
+  document.querySelectorAll('.palace.pat-hl').forEach(el=>el.classList.remove('pat-hl'));
+  $('patternNames').innerHTML=pats.length
+    ?pats.map((p,i)=>`<button type="button" class="pat-badge" data-pat="${i}" aria-expanded="false">${esc(p.name)}</button>`).join('')
+    :'<p class="term">本盘未检出收录的典型格局，以命宫主星性情为主轴即可。</p>';
+  $('patternNames').querySelectorAll('.pat-badge').forEach(btn=>
+    btn.addEventListener('click',()=>togglePattern(Number(btn.dataset.pat))));
+}
+function togglePattern(i){
+  const pats=getPatterns(),pat=pats[i];if(!pat)return;
+  const badges=$('patternNames').querySelectorAll('.pat-badge');
+  document.querySelectorAll('.palace.pat-hl').forEach(el=>el.classList.remove('pat-hl'));
+  if(activePattern===i){activePattern=-1;$('patternDetail').innerHTML='';
+    badges.forEach(b=>{b.classList.remove('active');b.setAttribute('aria-expanded','false');});return;}
+  activePattern=i;
+  badges.forEach((b,j)=>{b.classList.toggle('active',j===i);b.setAttribute('aria-expanded',j===i?'true':'false');});
+  const branches=patternBranches(pat);
+  branches.forEach(b=>document.querySelector(`.palace[data-branch="${b}"]`)?.classList.add('pat-hl'));
+  const names=branches.map(b=>byBranch(b)?.name).filter(Boolean);
+  $('patternDetail').innerHTML=
+    `<div class="pat"><b>${esc(pat.name)}</b>`+
+    (pat.basis?`<div class="term">判据：${esc(pat.basis)}</div>`:'')+
+    (pat.desc?`<p>${esc(pat.desc)}</p>`:'')+
+    (names.length?`<div class="pat-palaces"><span class="term">相关宫位（命盘中绿色高亮）：</span>${names.map(n=>`<span class="pp">${esc(palaceLabel(n))}</span>`).join('')}</div>
+      <button type="button" class="ghost pat-view" onclick="document.getElementById('grid').scrollIntoView({behavior:'smooth',block:'center'})">在命盘中查看高亮 ↑</button>`
+      :'<p class="term">未能定位到具体相关宫位，请结合判据对照盘面查看。</p>')+'</div>';
+}
+// 三方四正:优先引擎 sanfang(),缺失时本地按 本宫/对宫(+6)/三合(+4,+8) 推导
+function sanfangOf(branch){
+  if(typeof sanfang==='function'&&chart){
+    try{const r=sanfang(chart,branch);if(Array.isArray(r)&&r.length===4)return r;}catch(e){}
+  }
+  const roles=['本宫','对宫','三合一','三合二'];
+  return[branch,branch+6,branch+4,branch+8].map((b,i)=>{
+    const p=byBranch(b);
+    return{role:roles[i],palace:p?.name,branch:p?.branch,gz:p?.gz||'',
+      majors:mainStars(p).map(s=>s.name+(s.sihua?'化'+s.sihua:'')),
+      lucky:starsOf(p).filter(s=>s.kind==='lucky').map(s=>s.name),
+      sha:starsOf(p).filter(s=>s.kind==='sha').map(s=>s.name)};});
+}
+let selectedBranch=null;
+function selectPalace(branch){
+  if(!chart)return;
+  selectedBranch=((branch%12)+12)%12;
+  const sf=sanfangOf(selectedBranch);
+  const roleCls=['sf-self','sf-opp','sf-tri','sf-tri'];
+  const roleLabel=['本宫','对宫','三合','三合'];
+  document.querySelectorAll('.palace[data-branch]').forEach(el=>{
+    el.classList.remove('sf-self','sf-opp','sf-tri','sf-dim');
+    el.querySelector('.sf-role')?.remove();
+    const idx=sf.findIndex(x=>x.branch===Number(el.dataset.branch));
+    if(idx>=0){el.classList.add(roleCls[idx]);
+      const tag=document.createElement('span');tag.className='sf-role';tag.textContent=roleLabel[idx];el.appendChild(tag);
+    }else el.classList.add('sf-dim');
+  });
+  const self=sf[0];
+  const allMajors=sf.flatMap(x=>x.majors||[]);
+  const luckyN=sf.reduce((a,x)=>a+(x.lucky?.length||0),0);
+  const shaN=sf.reduce((a,x)=>a+(x.sha?.length||0),0);
+  const rowCls=['','opp','tri','tri'];
+  $('sanfangDetail').innerHTML=
+    `<h3>${esc(palaceLabel(self.palace))} · 三方四正会照</h3><div class="sf-rows">`+
+    sf.map((x,i)=>`<div class="sf-row ${rowCls[i]}"><span class="role">${esc(roleLabel[i])}</span><b>${esc(palaceLabel(x.palace))}</b> <span class="gz">${esc(x.gz||'')}</span><br>`+
+      `主星：${esc((x.majors||[]).join('、')||'空宫')}`+
+      ((x.lucky||[]).length?`<br><span class="lucky">吉星：${esc(x.lucky.join('、'))}</span>`:'')+
+      ((x.sha||[]).length?`<br><span class="sha">煞星：${esc(x.sha.join('、'))}</span>`:'')+'</div>').join('')+
+    `</div><p>会照小结：${esc(palaceLabel(self.palace))}与对宫${esc(palaceLabel(sf[1].palace))}、三合${esc(palaceLabel(sf[2].palace))}与${esc(palaceLabel(sf[3].palace))}互为牵引，四宫主星共 ${esc(allMajors.join('、')||'无')}；吉星 ${luckyN} 颗、煞星 ${shaN} 颗同会。看${esc(palaceLabel(self.palace))}（${esc(PALACE_INFO[self.palace]?.[1]||'这一领域')}）时，须连同这三宫一起看——${luckyN>=shaN?'吉星占优，这一领域相对容易得助':'煞星偏多，这一领域冲劲与摩擦并存，宜留余地'}。</p>`;
+}
+$('grid').addEventListener('click',e=>{
+  const cell=e.target.closest('.palace[data-branch]');
+  if(cell)selectPalace(Number(cell.dataset.branch));
+});
+$('grid').addEventListener('keydown',e=>{
+  const cell=e.target.closest('.palace[data-branch]');
+  if(cell&&(e.key==='Enter'||e.key===' ')){e.preventDefault();selectPalace(Number(cell.dataset.branch));}
+});
+function run(demo){
+  if(demo){$('birth').value='1995-06-15';$('birthTime').value='12:30';$('gender').value='female';citySel.value='102.71';refreshSolarNote();}
+  const c=computeInput();
+  if(!c){alert('请先选出生日期');return;}
+  birthCtx=c;
+  chart=castChart({lunarYear:c.lunar.lunarYear,month:c.lunar.month,day:c.lunar.day,
+    hour:c.branch,gender:c.gender,currentYear:new Date().getFullYear()});
+  $('result').style.display='block';
+  renderChart();
+  const ming=palace('命宫'),lead=leadStar(ming),info=STAR_INFO[lead]||['','性格弹性大，借对宫之力。','弹性,借势'];
+  $('archetype').innerHTML=
+    `<p>你的命宫主星是 <b style="color:#f3d27a">${starText(ming)}</b>，原型：<b>${info[0]}</b></p><p>${info[1]}</p>`+
+    (palace('命宫')?.isLaiyin?'<p class="term">命宫同时是来因宫：生年天干落宫在此，传统上看作一生课题与发力点的源头。</p>':'');
+  $('keywords').innerHTML=info[2].split(',').map(k=>`<span class="kw">${k}</span>`).join('');
+  renderScores();
+  renderPatterns();
+  selectPalace(chart.mingBranch);
+  const dims=[['事业倾向','官禄'],['财运倾向','财帛'],['感情倾向','夫妻'],['人缘','交友'],['健康底盘','疾厄'],['福德','福德']];
+  $('radar').innerHTML=dims.map(([label,name])=>{
+    const s=score(name);return`<div class="score"><span>${label}</span><div class="bar"><i style="width:${s}%"></i></div><b>${s}</b></div>`;}).join('');
+  buildFull(lead);
+  posterCanvas=null;$('posterImg').style.display='none';$('posterDl').disabled=true;$('posterNote').textContent='';
+  $('result').scrollIntoView({behavior:'smooth'});
+}
+// ===== 完整报告(解锁) =====
+const SIHUA_PLAIN={'禄':'顺风与得助，宜主动投入','权':'掌控与执行，宜争取话语权','科':'名声与贵人，宜走专业口碑路线','忌':'纠结与功课，宜慢一点、留余地'};
+function palaceReport(p){
+  const[domain,plain]=PALACE_INFO[p.name]||['',''];
+  const ms=mainStars(p);
+  const termStars=ms.length?ms.map(s=>`${s.name}${s.brightness?'（'+s.brightness+'）':''}${s.sihua?'化'+s.sihua:''}`).join('、')
+    :'空宫，借对宫'+(opp(p)?.name||'')+'宫'+mainStars(opp(p)).map(s=>s.name).join('、');
+  const lucky=starsOf(p).filter(s=>s.kind==='lucky'),sha=starsOf(p).filter(s=>s.kind==='sha'),
+        adj=starsOf(p).filter(s=>s.kind==='adj');
+  const aux=[...lucky,...sha,...adj].map(s=>s.name+(AUX_INFO[s.name]?'（'+AUX_INFO[s.name]+'）':'')).join('、');
+  const lead=leadStar(p),info=STAR_INFO[lead];
+  let body=info?`这一宫的底色是${lead}的性子——${info[1]}`:'这一宫弹性较大，容易受环境影响，宜借势而行。';
+  if(lucky.length)body+=` 吉星${lucky.map(s=>s.name).join('、')}来助，这一领域相对容易得到帮衬。`;
+  if(sha.length)body+=` 煞星${sha.map(s=>s.name).join('、')}同宫，冲劲与摩擦并存，做事多留一手、把冲劲用在执行上。`;
+  sihuaOfPalace(p).forEach(s=>{body+=` <b style="color:#f3d27a">${s.name}化${s.sihua}落此宫</b>：${SIHUA_PLAIN[s.sihua]}。`;});
+  feihuaOf(p).forEach(f=>{body+=` 本宫宫干飞化：${f.star}化${f.type}入${f.toPalace}宫，说明这一领域的起心动念容易牵动${f.toPalace}宫所主的方面。`;});
+  zihuaOf(p).forEach(z=>{body+=` 本宫${z.star}自化${z.type}，这一领域的能量容易自我消耗或自我成全，宜有意识地收放。`;});
+  const tags=[p.isShen?'身宫所在，中年后这一领域权重上升':'',p.isLaiyin?'来因宫，一生课题源头':'',
+    p.changsheng?'长生十二神·'+p.changsheng:'',p.boshi?'博士十二神·'+p.boshi:'',p.suiqian?'岁前十二神·'+p.suiqian:'',p.jiangqian?'将前十二神·'+p.jiangqian:''].filter(Boolean).join('；');
+  return`<div class="pat"><b>${p.name}宫 · ${domain}</b> <span class="gz">${p.gz||''}${p.daxian?` · 大限${p.daxian[0]}–${p.daxian[1]}岁`:''}</span>
+    <div class="term">术语层：主星${termStars}${aux?'；辅煞杂曜：'+aux:''}${tags?'；'+tags:''}。</div>
+    <p>白话层（${plain}）：${body}</p></div>`;
+}
+function sanfangHTML(){
+  const sf=chart?.sanfang;
+  const names=Array.isArray(sf)?sf.map(x=>x.palace):(sf?.palaces||sf?.names||['命宫','财帛','官禄','迁移']);
+  const list=(Array.isArray(names)?names:Object.values(names)).map(n=>typeof n==='string'?palace(n):n).filter(Boolean);
+  const allStars=list.flatMap(p=>mainStars(p).map(s=>s.name));
+  const luckyN=list.flatMap(p=>starsOf(p).filter(s=>s.kind==='lucky')).length;
+  const shaN=list.flatMap(p=>starsOf(p).filter(s=>s.kind==='sha')).length;
+  return`<h3>三方四正会照</h3>
+  <p class="term">术语层：命宫三方四正为${list.map(p=>p.name+'宫（'+p.gz+'）').join('、')}，会照主星：${allStars.join('、')||'无'}；吉星${luckyN}颗、煞星${shaN}颗同会。</p>
+  <p>白话层：命宫看性格，财帛看赚钱方式，官禄看做事风格，迁移看外界机缘——四宫合看才是完整的人。你的三方主星以${allStars.slice(0,4).join('、')}为骨架，${luckyN>=shaN?'吉星占优，遇事相对容易得助':'煞星偏多，冲劲足但要防摩擦'}，性格、事业与财运的打法宜互相配合，别单打独斗。</p>`;
+}
+function horoscopeHTML(){
+  const h=chart?.horoscope||{},dx=curDaxian(),ln=curLiunian();
+  let s='<h3>大限 · 小限 · 流年 · 流月</h3>';
+  if(dx)s+=`<p><b style="color:#f3d27a">当前大限（十年节奏）</b>：行至${dx.palace}宫${dx.range?`（${dx.range[0]}–${dx.range[1]}岁）`:''}${dx.stem?'，大限宫干'+dx.stem:''}。这一十年的人生主题偏向${PALACE_INFO[dx.palace]?.[0]||dx.palace}，主星${starText(palace(dx.palace))}的性子会被放大，顺着这个主题布局，事半功倍。</p>`;
+  const xx=h.xiaoxian;
+  if(xx?.palace)s+=`<p><b style="color:#f3d27a">小限</b>：${xx.age?xx.age+'岁':''}小限在${xx.palace}宫，今年的日常重心容易落到${PALACE_INFO[xx.palace]?.[0]||xx.palace}上。</p>`;
+  if(ln)s+=`<p><b style="color:#f3d27a">流年（${ln.year} ${ln.gz||''}）</b>：流年命宫在${ln.palace||'—'}宫，主星${ln.palace?starText(palace(ln.palace)):'—'}。把这一年当作${PALACE_INFO[ln.palace]?.[1]||'相关领域'}的主题年，提前排好优先级。</p>`;
+  const ly=h.liuyue;
+  if(ly?.palace)s+=`<p><b style="color:#f3d27a">流月</b>：${ly.month?'农历'+ly.month+'月':''}流月命宫在${ly.palace}宫，本月重心偏向${PALACE_INFO[ly.palace]?.[0]||ly.palace}。</p>`;
+  const dxSihua=h.daxian?.sihua||dx?.sihua,lnSihua=h.liunian?.sihua;
+  const fmtSihua=o=>{if(!o)return '';
+    if(Array.isArray(o))return o.map(x=>typeof x==='string'?x:`${x.star||x.name||''}化${x.type||x.sihua||''}${x.toPalace?'入'+x.toPalace+'宫':''}`).join('、');
+    return Object.entries(o).map(([star,t])=>`${star}化${typeof t==='object'?(t.type||''):t}`).join('、');};
+  if(dxSihua)s+=`<p class="term">大限四化：${fmtSihua(dxSihua)}。化禄处宜投入，化忌处宜留余地。</p>`;
+  if(lnSihua)s+=`<p class="term">流年四化：${fmtSihua(lnSihua)}。</p>`;
+  // 大限一览
+  s+='<p class="term">大限一览：'+palaces().slice().sort((a,b)=>(a.daxian?.[0]||0)-(b.daxian?.[0]||0))
+    .map(p=>`${p.daxian?p.daxian[0]+'–'+p.daxian[1]+'岁':''}${p.name}宫`).join(' → ')+'。</p>';
+  return s;
 }
 function buildFull(lead){
-  const sihuaText=Object.entries(chart.sihua).map(([star,t])=>{
-    const p=chart.palaces.find(x=>x.stars.some(s=>s.name===star));
-    return `${star}化${t}入${p?p.name:'—'}宫`;}).join('；');
-  document.getElementById('fullBody').innerHTML=
-    palaceReport('财帛')+palaceReport('官禄')+palaceReport('夫妻')+palaceReport('迁移')+palaceReport('福德')+palaceReport('田宅')+
-    `<p><b style="color:#f3d27a">四化落点</b>：${sihuaText}。化禄是顺风、化权是掌控、化科是名声、化忌是功课，看四化落在哪一宫，就知道人生发力点与卡点在哪。</p>`+
-    `<p><b style="color:#f3d27a">行动建议</b>：顺着${lead}的性子做事，别逆着命盘硬拧；化禄宫多投入，化忌宫多留余地。大限每十年换一宫，节奏对了，运气自然站在你这边。</p>`;
+  const pats=getPatterns();
+  const ming=palace('命宫'),shen=palaces().find(p=>p.isShen);
+  const sihuaRows=Object.entries(chart.sihua||{}).map(([star,t])=>{
+    const p=palaces().find(x=>starsOf(x).some(s=>s.name===star&&s.sihua===t))
+      ||palaces().find(x=>starsOf(x).some(s=>s.name===star));
+    return`<div class="pat"><b>${star}化${t}</b> 入${p?p.name+'宫':'—'}<div class="term">术语层：生年${chart.yearGZ?.[0]||''}干四化，${star}化${t}。</div><p>白话层：${SIHUA_PLAIN[t]}，落点在${p?PALACE_INFO[p.name]?.[0]||p.name:'相关'}领域。</p></div>`;
+  }).join('');
+  $('fullBody').innerHTML=
+    `<h3>格局判定（逐条）</h3>`+pats.map(p=>
+      `<div class="pat"><b>${p.name}</b>${p.basis?`<div class="term">判据：${p.basis}</div>`:''}<p>${p.desc||''}</p></div>`).join('')+
+    sanfangHTML()+
+    `<h3>命宫 · 身宫星情</h3>
+     <p>命宫（${ming?.gz||''}）主星${starText(ming)}：${STAR_INFO[lead]?.[1]||''}</p>
+     ${shen?`<p>身宫在${shen.name}宫（${shen.gz||''}），主星${starText(shen)}。命宫看先天性情，身宫看后天着力点——中年以后，你会越来越像${shen.name}宫的打法，${PALACE_INFO[shen.name]?.[1]||''}会成为生活重心。</p>`:''}
+     ${chart.mingZhu||chart.shenZhu?`<p class="term">命主${chart.mingZhu||'—'}、身主${chart.shenZhu||'—'}${doujunText()?'、斗君'+doujunText():''}，为传统排盘的辅助标记，配合命身宫星情一起看。</p>`:''}`+
+    `<h3>十二宫逐宫解读</h3>`+palaces().map(palaceReport).join('')+
+    horoscopeHTML()+
+    `<h3>四化总览</h3>${sihuaRows}
+     <p><b style="color:#f3d27a">行动建议</b>：顺着${lead}的性子做事，别逆着性情硬拧；化禄宫多投入，化忌宫多留余地；大限每十年换一宫，节奏对了，效率自然高。以上为传统文化科普与性格图鉴式娱乐解读，不作命运断言。</p>`;
 }
-if(new URLSearchParams(location.search).has('demo'))run(true);
+// ===== 专业命盘长图海报(Canvas:深蓝黑星空+金边+立体金字,与笔记封面同视觉) =====
+function rr(c,X,Y,W,H,R){c.beginPath();c.moveTo(X+R,Y);c.arcTo(X+W,Y,X+W,Y+H,R);
+  c.arcTo(X+W,Y+H,X,Y+H,R);c.arcTo(X,Y+H,X,Y,R);c.arcTo(X,Y,X+W,Y,R);c.closePath();}
+function wrapText(c,text,X,Y,maxW,lh,maxLines){let line='',lines=[];
+  for(const ch of String(text)){if(c.measureText(line+ch).width>maxW&&line){lines.push(line);line=ch;}else line+=ch;}
+  if(line)lines.push(line);lines=lines.slice(0,maxLines||99);
+  lines.forEach((L,i)=>c.fillText(L,X,Y+i*lh));return lines.length;}
+function goldGrad(c,Y,H){const g=c.createLinearGradient(0,Y,0,Y+H);
+  g.addColorStop(0,'#fff6d5');g.addColorStop(.3,'#f3d27a');g.addColorStop(.52,'#b8860f');
+  g.addColorStop(.72,'#f2d276');g.addColorStop(1,'#caa02f');return g;}
+function goldText(c,text,X,Y,size,spacing){ // 立体金字:多层投影+描边+渐变填充
+  c.save();c.font='900 '+size+'px "Noto Serif SC","Noto Serif CJK SC","Songti SC",serif';
+  try{c.letterSpacing=(spacing||0)+'px';}catch(e){}
+  c.textAlign='center';
+  c.fillStyle='#2a1c04';c.fillText(text,X,Y+size*0.075);
+  c.fillStyle='#543d0a';c.fillText(text,X,Y+size*0.045);
+  c.lineWidth=Math.max(1.2,size*0.022);c.strokeStyle='rgba(58,40,4,0.9)';
+  c.strokeText(text,X,Y);
+  c.fillStyle=goldGrad(c,Y-size*0.92,size*1.05);c.fillText(text,X,Y);
+  c.restore();}
+function boxTitle(c,text,cx,Y){c.save();c.font='700 27px "Noto Serif SC","Noto Serif CJK SC",serif';
+  const w=c.measureText(text).width+56;c.fillStyle='#10173c';
+  rr(c,cx-w/2,Y-32,w,44,8);c.fill();c.strokeStyle='#c9a227';c.lineWidth=1.6;c.stroke();
+  c.fillStyle='#f3d27a';c.textAlign='center';
+  c.fillText('◇ '+text+' ◇',cx,Y);c.restore();}
+function panel(c,X,Y,W,H){c.save();rr(c,X,Y,W,H,10);
+  c.fillStyle='rgba(14,21,56,0.72)';c.fill();
+  c.strokeStyle='#a8822c';c.lineWidth=2;c.stroke();
+  rr(c,X+6,Y+6,W-12,H-12,8);c.strokeStyle='rgba(201,162,39,0.4)';c.lineWidth=1;c.stroke();c.restore();}
+function palaceOneLine(p){
+  const lead=leadStar(p);
+  return`${starText(p)}。${STAR_INFO[lead]?STAR_INFO[lead][0]:''}${p.isShen?'（身宫）':''}${p.isLaiyin?'（来因宫）':''}`;
+}
+function drawPoster(scale,free){
+  const W=1080,H=2540,cv=document.createElement('canvas');cv.width=W*scale;cv.height=H*scale;
+  const c=cv.getContext('2d');c.scale(scale,scale);
+  const ink='#f0e2bc',brown='#c9b183',gold='#c9a227',red='#e3bc4e';
+  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b1132');g.addColorStop(.5,'#05081a');g.addColorStop(1,'#080d28');
+  c.fillStyle=g;c.fillRect(0,0,W,H);
+  const rg=c.createRadialGradient(W/2,-80,60,W/2,-80,900);
+  rg.addColorStop(0,'rgba(38,52,128,0.55)');rg.addColorStop(1,'rgba(38,52,128,0)');
+  c.fillStyle=rg;c.fillRect(0,0,W,900);
+  let seed=42;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
+  for(let i=0;i<520;i++){const a=0.25+rnd()*0.75,r=rnd()<0.12?2.2:1.3;
+    c.fillStyle=rnd()<0.3?`rgba(243,210,122,${a})`:`rgba(255,255,255,${a})`;
+    c.beginPath();c.arc(rnd()*W,rnd()*H,r,0,7);c.fill();}
+  c.strokeStyle='rgba(233,205,126,0.85)';c.lineWidth=1.6;
+  for(let i=0;i<26;i++){const X=50+rnd()*(W-100),Y=50+rnd()*(H-100),L=6+rnd()*7;
+    c.beginPath();c.moveTo(X-L,Y);c.lineTo(X+L,Y);c.moveTo(X,Y-L);c.lineTo(X,Y+L);c.stroke();}
+  c.strokeStyle=gold;c.lineWidth=4;c.strokeRect(18,18,W-36,H-36);
+  c.strokeStyle='rgba(201,162,39,0.75)';c.lineWidth=1.6;c.strokeRect(30,30,W-60,H-60);
+  // 标题
+  c.fillStyle='rgba(16,23,60,0.85)';rr(c,58,52,52,118,6);c.fill();
+  c.strokeStyle=gold;c.lineWidth=1.8;rr(c,58,52,52,118,6);c.stroke();
+  c.fillStyle='#f3d27a';c.font='700 25px "Noto Serif SC","Noto Serif CJK SC",serif';c.textAlign='center';
+  '传统文化'.split('').forEach((ch,i)=>c.fillText(ch,84,84+i*28));
+  goldText(c,'星盘性格图鉴',W/2+30,128,92,14);
+  c.fillStyle='rgba(10,15,44,0.6)';rr(c,W/2-215,146,490,42,21);c.fill();
+  c.strokeStyle=gold;c.lineWidth=1.6;rr(c,W/2-215,146,490,42,21);c.stroke();
+  c.fillStyle='#f3d27a';c.font='26px "Noto Serif SC","Noto Serif CJK SC",serif';
+  c.fillText('· 紫 微 斗 数 专 业 命 盘 ·',W/2+30,176);
+  const ming=palace('命宫'),lead=leadStar(ming),dx=curDaxian(),ln=curLiunian();
+  c.fillStyle=brown;c.font='23px "Noto Serif SC",serif';
+  c.fillText(`${chart.yearGZ}年 · ${chart.juName} · ${yinYang()} · 命宫在${BRANCHES[chart.mingBranch]} · 身宫在${BRANCHES[chart.shenBranch]}`,W/2,224);
+  // 十二宫盘面小图 4x4
+  boxTitle(c,'十二宫命盘',W/2,272);
+  const gx=48,gy=292,cellW=(W-96)/4,cellH=176;
+  const POS={5:[0,0],6:[1,0],7:[2,0],8:[3,0],4:[0,1],9:[3,1],3:[0,2],10:[3,2],2:[0,3],1:[1,3],0:[2,3],11:[3,3]};
+  // 先画中心(占2x2),再按序画宫位格
+  panel(c,gx+cellW,gy+cellH,cellW*2,cellH*2);
+  goldText(c,'海棠星盘',W/2,gy+cellH+110,46,8);c.textAlign='center';
+  c.font='24px "Noto Serif SC",serif';c.fillStyle=brown;
+  const centerLines=[`${chart.juName} · ${yinYang()}`,
+    [chart.mingZhu?'命主 '+chart.mingZhu:'',chart.shenZhu?'身主 '+chart.shenZhu:'',doujunText()?'斗君 '+doujunText():''].filter(Boolean).join('　'),
+    dx?`当前大限 ${dx.palace}宫${dx.range?' '+dx.range[0]+'–'+dx.range[1]+'岁':''}`:'',
+    ln?`流年 ${ln.year} ${ln.gz||''}${ln.palace?' · '+ln.palace+'宫':''}`:''].filter(Boolean);
+  centerLines.forEach((L,i)=>c.fillText(L,W/2,gy+cellH+162+i*40));
+  Object.keys(POS).map(Number).forEach(b=>{
+    const[col,row]=POS[b];
+    const X=gx+col*cellW,Y=gy+row*cellH,p=byBranch(b);
+    c.save();rr(c,X+3,Y+3,cellW-6,cellH-6,8);
+    c.fillStyle=p?.name==='命宫'?'rgba(201,162,39,0.22)':'rgba(14,21,56,0.72)';c.fill();
+    c.strokeStyle=p?.name==='命宫'?gold:'#7a611e';c.lineWidth=p?.name==='命宫'?3:1.6;c.stroke();c.restore();
+    if(!p)return;
+    c.textAlign='left';c.fillStyle=ink;c.font='700 25px "Noto Serif SC",serif';
+    c.fillText(p.name+(p.isShen?'·身':'')+(p.isLaiyin?'·来因':''),X+14,Y+36);
+    c.textAlign='right';c.fillStyle=brown;c.font='21px "Noto Serif SC",serif';
+    c.fillText(p.gz||'',X+cellW-14,Y+36);c.textAlign='left';
+    c.fillStyle=ink;c.font='700 27px "Noto Serif SC",serif';
+    wrapText(c,mainStars(p).map(s=>s.name+(s.sihua?'化'+s.sihua:'')).join(' ')||'空宫',X+14,Y+76,cellW-28,32,2);
+    c.font='19px "Noto Serif SC","Noto Serif CJK SC",serif';c.fillStyle='#d8cba8';
+    const aux=starsOf(p).filter(s=>s.kind!=='major').map(s=>s.name).join(' ');
+    wrapText(c,aux,X+14,Y+114,cellW-28,23,2);
+    c.fillStyle=brown;c.font='19px "Noto Serif SC",serif';
+    c.fillText((p.daxian?`大限 ${p.daxian[0]}–${p.daxian[1]}`:'')+(p.changsheng?' · '+p.changsheng:''),X+14,Y+cellH-16);
+  });
+  let y=gy+cellH*4+58;
+  // 主星与格局
+  boxTitle(c,'主星原型与格局',W/2,y);y+=20;
+  panel(c,48,y,W-96,196);
+  c.textAlign='left';c.fillStyle=ink;c.font='700 30px "Noto Serif SC",serif';
+  c.fillText(`命宫主星 ${starText(ming)} · ${STAR_INFO[lead]?.[0]||''}`,76,y+48);
+  c.font='23px "Noto Serif SC",serif';c.fillStyle='#d8cba8';
+  wrapText(c,STAR_INFO[lead]?.[1]||'',76,y+88,W-152,32,2);
+  c.fillStyle=red;c.font='700 24px "Noto Serif SC",serif';
+  wrapText(c,'格局：'+getPatterns().map(p=>p.name).join('　·　'),76,y+162,W-152,32,1);
+  y+=196+52;
+  // 大限流年要点
+  boxTitle(c,'大限流年要点',W/2,y);y+=20;
+  panel(c,48,y,W-96,168);
+  c.fillStyle=ink;c.font='24px "Noto Serif SC",serif';
+  const h=chart.horoscope||{};
+  const horoLines=[
+    dx?`当前大限：${dx.palace}宫${dx.range?'（'+dx.range[0]+'–'+dx.range[1]+'岁）':''}，十年主题偏向${PALACE_INFO[dx.palace]?.[0]||dx.palace}，主星${starText(palace(dx.palace))}。`:'',
+    h.xiaoxian?.palace?`小限：${h.xiaoxian.age?h.xiaoxian.age+'岁':''}在${h.xiaoxian.palace}宫，日常重心偏向${PALACE_INFO[h.xiaoxian.palace]?.[0]||h.xiaoxian.palace}。`:'',
+    ln?`流年 ${ln.year} ${ln.gz||''}：流年命宫在${ln.palace||'—'}宫，主题为${PALACE_INFO[ln.palace]?.[1]||'相关领域'}。`:'',
+    h.liuyue?.palace?`流月：${h.liuyue.month?'农历'+h.liuyue.month+'月':''}在${h.liuyue.palace}宫，重心偏向${PALACE_INFO[h.liuyue.palace]?.[0]||h.liuyue.palace}。`:'',
+    '四化：'+Object.entries(chart.sihua||{}).map(([s,t])=>s+'化'+t).join('、')+'。化禄宜投入，化忌宜留余地。'
+  ].filter(Boolean);
+  horoLines.slice(0,4).forEach((L,i)=>wrapText(c,'· '+L,76,y+44+i*36,W-152,32,1));
+  y+=168+52;
+  // 逐宫要点
+  boxTitle(c,'十二宫逐宫要点',W/2,y);y+=20;
+  const rowsH=palaces().length*62+28;
+  panel(c,48,y,W-96,rowsH);
+  palaces().forEach((p,i)=>{
+    const ry=y+42+i*62;
+    c.fillStyle=red;c.beginPath();c.arc(92,ry-8,16,0,7);c.fill();
+    c.fillStyle='#241a04';c.font='700 19px serif';c.textAlign='center';c.fillText('✦',92,ry-1);
+    c.textAlign='left';c.fillStyle=ink;c.font='700 24px "Noto Serif SC",serif';
+    c.fillText(`${p.name}宫·${PALACE_INFO[p.name]?.[0]||''}`,120,ry);
+    c.font='22px "Noto Serif SC",serif';c.fillStyle='#d8cba8';
+    wrapText(c,palaceOneLine(p),120,ry+30,W-196,28,1);
+  });
+  y+=rowsH+34;
+  // 落款与声明
+  goldText(c,'顺性而为 · 海棠星盘',W/2,y+8,36,4);c.textAlign='center';
+  c.font='18px "Noto Serif SC","Noto Serif CJK SC",serif';c.fillStyle='#9a8a68';
+  wrapText(c,'本图为紫微斗数传统文化科普与性格图鉴式娱乐解读，仅供自我探索与娱乐参考，不作命运断言，不构成医疗、投资、婚恋等决策建议。',W/2,y+44,W-160,26,2);
+  if(free){
+    const fg=c.createLinearGradient(0,H*0.52,0,H);
+    fg.addColorStop(0,'rgba(5,8,26,0)');fg.addColorStop(0.22,'rgba(5,8,26,0.93)');
+    fg.addColorStop(1,'rgba(5,8,26,0.97)');
+    c.fillStyle=fg;c.fillRect(30,H*0.52,W-60,H*0.48-30);
+    c.save();c.translate(W/2,H/2);c.rotate(-0.42);
+    c.font='700 56px "Noto Serif SC","Noto Serif CJK SC",serif';c.fillStyle='rgba(243,210,122,0.16)';c.textAlign='center';
+    for(let wy=-900;wy<=900;wy+=240)c.fillText('海棠星盘 · 完整版解锁',0,wy);
+    c.restore();
+    c.fillStyle='#10173c';rr(c,W/2-330,H*0.66,660,150,14);c.fill();
+    c.strokeStyle=gold;c.lineWidth=2;rr(c,W/2-330,H*0.66,660,150,14);c.stroke();
+    c.fillStyle='#f3d27a';c.font='700 36px "Noto Serif SC",serif';c.textAlign='center';
+    c.fillText('完整版长图已锁定',W/2,H*0.66+60);
+    c.font='24px "Noto Serif SC",serif';c.fillStyle='#f7ead0';
+    c.fillText('输入授权码解锁，下载高清无水印 PNG',W/2,H*0.66+108);
+  }
+  return cv;
+}
+function generatePoster(){
+  if(!chart)return;
+  posterCanvas=unlocked?drawPoster(2,false):drawPoster(1,true);
+  const img=$('posterImg');img.src=posterCanvas.toDataURL('image/png');img.style.display='block';
+  $('posterDl').disabled=false;
+  $('posterNote').textContent=unlocked
+    ?`完整版高清长图（${posterCanvas.width}×${posterCanvas.height}），点下载保存 PNG。`
+    :'免费预览版（带水印、下半部分锁定）。输入授权码解锁后自动生成高清无水印版。';
+}
+$('posterBtn').onclick=generatePoster;
+$('posterDl').onclick=()=>{
+  if(!posterCanvas)return;
+  const a=document.createElement('a');a.download='星盘性格图鉴-海棠星盘.png';
+  a.href=posterCanvas.toDataURL('image/png');a.click();
+};
 async function sha256(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
   return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
 async function unlock(){
-  const code=document.getElementById('code').value.trim().toUpperCase();
+  const code=$('code').value.trim().toUpperCase();
   const h=await sha256(code);
   if(CODE_HASHES.includes(h)||h===DEMO_HASH){
-    document.getElementById('fullReport').classList.remove('locked');
-    document.getElementById('unlockMsg').textContent='解锁成功，完整报告已打开。';
-    document.getElementById('fullReport').scrollIntoView({behavior:'smooth'});
-  }else document.getElementById('unlockMsg').textContent='授权码不正确，请核对后重试（注意字母与数字）。';
+    unlocked=true;
+    $('fullReport').classList.remove('locked');
+    $('unlockMsg').textContent='解锁成功，完整报告已打开，长图已升级为高清无水印版。';
+    if(chart)generatePoster();
+    $('fullReport').scrollIntoView({behavior:'smooth'});
+  }else $('unlockMsg').textContent='授权码不正确，请核对后重试（注意字母与数字）。';
 }
-</script></body></html>
+const _params=new URLSearchParams(location.search);
+if(_params.has('demo')){run(true);generatePoster();
+  if(_params.has('pat'))togglePattern(Math.max(0,Number(_params.get('pat'))||0));
+  if(_params.has('palace')){const p=palace(_params.get('palace'));if(p)selectPalace(p.branch);}}
+</script>
+</body></html>
