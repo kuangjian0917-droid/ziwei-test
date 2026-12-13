@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>紫微斗数命盘报告 · 你最像哪颗主星</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d0b08;color:#e8dcc0;font-family:"Noto Serif SC",serif}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+.hero{text-align:center;padding:36px 10px 10px}
+.hero .sub{color:#c9a227;letter-spacing:.35em;font-size:13px}
+h1{font-size:42px;margin:12px 0 6px;background:linear-gradient(180deg,#f3d27a,#c9a227);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#b8a888;line-height:1.7}
+.card{background:#171310;border:1px solid #3a2f1c;border-radius:14px;padding:20px;margin:18px 0}
+label{display:block;margin:12px 0 6px;color:#c9a227;font-size:14px}
+input,select{width:100%;padding:12px;border-radius:8px;border:1px solid #4a3d24;background:#0d0b08;color:#e8dcc0;font-size:16px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+button{width:100%;padding:15px;margin-top:18px;border:0;border-radius:10px;background:linear-gradient(180deg,#e3bc4e,#b8912a);color:#1a1408;font-size:18px;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;border:1px solid #c9a227;color:#c9a227}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.palace{border:1px solid #3a2f1c;border-radius:8px;padding:8px;min-height:86px;background:#120f0b;font-size:13px}
+.palace.ming{border-color:#c9a227;background:#1d170c}
+.palace b{color:#c9a227}.palace .gz{color:#8a7a5c;font-size:11px}
+.star{display:inline-block;margin:2px 3px 0 0}.sha{color:#c96a5a}.lucky{color:#9db87c}
+.sihua{color:#f3d27a;font-weight:700}
+h2{color:#f3d27a;border-left:4px solid #c9a227;padding-left:10px;font-size:20px}
+p{line-height:1.85;color:#d8cba8}.kw{display:inline-block;border:1px solid #c9a227;color:#f3d27a;border-radius:99px;padding:4px 14px;margin:4px}
+.locked{filter:blur(5px);pointer-events:none;user-select:none}
+.note{font-size:12px;color:#8a7a5c;line-height:1.7;text-align:center}
+.score{display:flex;align-items:center;gap:10px;margin:8px 0}.score span{width:64px}
+.bar{flex:1;height:10px;background:#2a2114;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#8a6d1f,#f3d27a)}
+</style></head><body><div class="wrap">
+<div class="hero"><div class="sub">趣味测试 · 深度解析</div>
+<h1>紫微斗数命盘报告</h1>
+<p>发现你命宫里住着哪颗主星<br>十四主星 · 十二宫 · 四化飞星，一次看清性格、事业、财运与感情的底盘</p></div>
+
+<div class="card" id="formCard">
+<label>出生日期（公历）</label><input type="date" id="birth" value="1995-06-15">
+<div class="row"><div><label>出生时辰</label><select id="hour"></select></div>
+<div><label>性别</label><select id="gender"><option value="female">女</option><option value="male">男</option></select></div></div>
+<p class="note">按公历填写即可，系统自动换算农历排盘（正月初一换年，闰月月中分界）。时辰不确定时，命宫可能偏移，结果请保守参考。出生信息只在你的手机本地计算，不上传。</p>
+<button onclick="run(false)">立即排盘 · 免费看命宫</button>
+<button class="ghost" onclick="run(true)">演示模式（示例命盘）</button>
+</div>
+
+<div id="result" style="display:none">
+<div class="card"><h2 id="chartTitle">命盘</h2><div class="grid" id="grid"></div>
+<p class="note" id="chartMeta"></p></div>
+<div class="card"><h2>你的主星原型</h2><div id="archetype"></div><div id="keywords"></div></div>
+<div class="card"><h2>六维分布图</h2><div id="radar"></div></div>
+<div class="card" id="unlockCard"><h2>解锁完整报告</h2>
+<p>完整报告含：财帛宫财运底盘、官禄宫事业打法、夫妻宫感情模式、迁移宫贵人与远方、福德宫精神世界、四化落点解读、大限节奏与行动建议。</p>
+<label>授权码</label><input id="code" placeholder="ZIWEI-XXXX-XXXX" autocomplete="off">
+<button onclick="unlock()">输入授权码解锁</button>
+<p class="note" id="unlockMsg">购买后私信发送授权码，24小时内发货。</p></div>
+<div class="card locked" id="fullReport"><h2>完整报告</h2><div id="fullBody"></div></div>
+<p class="note">本报告基于紫微斗数传统体系的娱乐化解读，仅供自我探索与娱乐参考，不构成医疗、投资、婚恋等人生决策建议，不承诺改运效果。排盘口径：农历正月初一换年。</p>
+</div></div>
+<script src="ziwei.js"></script><script src="codes.js"></script>
+<script>
+const HOURS=['子时 23-01','丑时 01-03','寅时 03-05','卯时 05-07','辰时 07-09','巳时 09-11','午时 11-13','未时 13-15','申时 15-17','酉时 17-19','戌时 19-21','亥时 21-23'];
+document.getElementById('hour').innerHTML=HOURS.map((h,i)=>`<option value="${i}"${i===6?' selected':''}>${h}</option>`).join('');
+const STAR_INFO={
+ '紫微':['帝王星 · 统御型','天生带气场，习惯站在全局看问题，要面子也重格局。适合做决策者、负责人，忌事事亲力亲为把自己累垮。','统御,格局,贵气'],
+ '天机':['智多星 · 策略型','脑子转得快，点子多、变化快，擅长策划与分析。想太多是软肋，定了就别反复改。','机变,策划,聪慧'],
+ '太阳':['光明星 · 付出型','热情外放，乐于照亮别人，适合公众表达与带团队。注意别把能量全给出去，留一点给自己。','热情,名声,付出'],
+ '武曲':['财星 · 执行型','务实刚毅，认准目标就硬扛到底，天生和钱与执行打交道。柔软一点，关系会顺很多。','财运,刚毅,执行'],
+ '天同':['福星 · 随和型','温和知足，人缘好，懂得享受生活。容易安于现状，关键时刻要逼自己一把。','福气,随和,人缘'],
+ '廉贞':['次桃花 · 魅力型','有魅力也有原则感，爱恨分明，适合公关、销售与需要个人魅力的场。情绪上头时先停三秒。','魅力,原则,桃花'],
+ '天府':['库星 · 稳重型','稳重包容，守得住财也守得住局面，是团队的压舱石。别太保守，该出手时出手。','稳重,守财,包容'],
+ '太阴':['月亮星 · 细腻型','细腻敏感，审美与直觉出色，适合幕后策划、财务与美学相关。情绪别闷着，说出来就好一半。','细腻,直觉,审美'],
+ '贪狼':['桃花星 · 才艺型','多才多艺，社交场上的发光体，欲望与野心都强。把贪心用在正道，就是最强的驱动力。','才艺,社交,野心'],
+ '巨门':['口才星 · 思辨型','靠嘴和脑子吃饭，质疑精神强，适合律师、讲师、销售与内容创作。说话留三分，祸从口出要记牢。','口才,思辨,是非'],
+ '天相':['印星 · 辅佐型','讲规矩重形象，是天生的二把手与协调者。别总替别人收拾残局，先顾好自己的盘。','辅佐,规矩,形象'],
+ '天梁':['荫星 · 守护型','老成持重，有长辈缘，遇事能化险为夷，适合医疗、教育、顾问类。别把所有人的事都扛上身。','荫庇,守护,长辈缘'],
+ '七杀':['将星 · 开创型','独立果决，不服管，越是难局越兴奋，适合创业与攻坚。锋芒太露易招小人，学会藏锋。','开创,果决,独立'],
+ '破军':['耗星 · 变革型','天生不走寻常路，破旧立新，人生几起几落但每次都升级。先想清楚再掀桌子，代价更小。','变革,突破,起伏']};
+const PALACE_INFO={
+ '财帛':'财运底盘','官禄':'事业打法','夫妻':'感情模式','迁移':'贵人与远方','福德':'精神世界','命宫':'性格底盘','田宅':'家宅与不动产','交友':'人脉圈层'};
+let chart=null;
+function solarToLunar(y,m,d){
+  const dt=new Date(Date.UTC(y,m-1,d,12));
+  const parts=new Intl.DateTimeFormat('zh-u-ca-chinese',{timeZone:'UTC',year:'numeric',month:'long',day:'numeric'}).formatToParts(dt);
+  const get=t=>parts.find(p=>p.type===t)?.value;
+  const ly=parseInt(get('relatedYear')||get('year'));
+  let ms=get('month'), leap=ms.includes('闰'); ms=ms.replace('闰','');
+  const months={'正月':1,'二月':2,'三月':3,'四月':4,'五月':5,'六月':6,'七月':7,'八月':8,'九月':9,'十月':10,'冬月':11,'十一月':11,'腊月':12,'十二月':12};
+  const days={'初一':1,'初二':2,'初三':3,'初四':4,'初五':5,'初六':6,'初七':7,'初八':8,'初九':9,'初十':10,'十一':11,'十二':12,'十三':13,'十四':14,'十五':15,'十六':16,'十七':17,'十八':18,'十九':19,'二十':20,'廿一':21,'廿二':22,'廿三':23,'廿四':24,'廿五':25,'廿六':26,'廿七':27,'廿八':28,'廿九':29,'三十':30};
+  let lm=months[ms], ld=days[get('day')]||parseInt(get('day'));
+  if(leap&&ld>15){lm++; if(lm>12){lm=1; return{lunarYear:ly+1,month:lm,day:ld};}}
+  return{lunarYear:ly,month:lm,day:ld};
+}
+function palace(name){return chart.palaces.find(p=>p.name===name);}
+function mainStars(p){return p.stars.filter(s=>s.kind==='major');}
+function starText(p){const ms=mainStars(p);return ms.length?ms.map(s=>s.name+(s.sihua?'化'+s.sihua:'')).join('、'):'空宫（借对宫'+mainStars(chart.palaces.find(x=>x.branch===(p.branch+6)%12)).map(s=>s.name).join('、')+'）';}
+function score(name){
+  const p=palace(name);let s=62;
+  p.stars.forEach(st=>{if(st.kind==='lucky')s+=6;if(st.kind==='sha')s-=5;
+    if(st.sihua==='禄')s+=14;if(st.sihua==='权')s+=10;if(st.sihua==='科')s+=8;if(st.sihua==='忌')s-=12;});
+  if(mainStars(p).length)s+=6;
+  return Math.max(38,Math.min(98,s));
+}
+function run(demo){
+  let lunar,hour,gender;
+  if(demo){lunar={lunarYear:1995,month:5,day:18};hour=6;gender='female';}
+  else{
+    const v=document.getElementById('birth').value; if(!v){alert('请先选出生日期');return;}
+    const[y,m,d]=v.split('-').map(Number); lunar=solarToLunar(y,m,d);
+    hour=+document.getElementById('hour').value; gender=document.getElementById('gender').value;
+  }
+  chart=castChart({lunarYear:lunar.lunarYear,month:lunar.month,day:lunar.day,hour,gender});
+  document.getElementById('result').style.display='block';
+  const order=[5,6,7,8,4,-1,-1,9,3,-1,-1,10,2,1,0,11]; // 4x4盘面按地支位:巳午未申/辰酉/卯戌/寅丑子亥
+  document.getElementById('grid').innerHTML=order.map(b=>{
+    if(b<0)return '<div></div>';
+    const p=chart.palaces.find(x=>x.branch===b);
+    return `<div class="palace${p.name==='命宫'?' ming':''}"><b>${p.name}</b>${p.isShen?' ·身':''} <span class="gz">${p.gz}</span><br>`+
+      p.stars.map(s=>`<span class="star ${s.kind}">${s.name}${s.sihua?`<span class="sihua">化${s.sihua}</span>`:''}</span>`).join('')+
+      `<br><span class="gz">大限${p.daxian[0]}-${p.daxian[1]}</span></div>`;}).join('');
+  document.getElementById('chartMeta').textContent=
+    `${chart.yearGZ}年 · 农历${lunar.month}月${lunar.day}日 · ${HOURS[hour]} · ${chart.juName} · 命宫在${BRANCHES[chart.mingBranch]} · 身宫在${BRANCHES[chart.shenBranch]}`;
+  const ming=palace('命宫'), ms=mainStars(ming);
+  const lead=ms[0]?.name||mainStars(chart.palaces.find(x=>x.branch===(ming.branch+6)%12))[0]?.name;
+  const info=STAR_INFO[lead];
+  document.getElementById('archetype').innerHTML=
+    `<p>你的命宫主星是 <b style="color:#f3d27a">${starText(ming)}</b>，原型：<b>${info[0]}</b></p><p>${info[1]}</p>`;
+  document.getElementById('keywords').innerHTML=info[2].split(',').map(k=>`<span class="kw">${k}</span>`).join('');
+  const dims=[['事业运','官禄'],['财运','财帛'],['感情运','夫妻'],['人缘','交友'],['健康底盘','疾厄'],['福德','福德']];
+  document.getElementById('radar').innerHTML=dims.map(([label,name])=>{
+    const s=score(name);return `<div class="score"><span>${label}</span><div class="bar"><i style="width:${s}%"></i></div><b>${s}</b></div>`;}).join('');
+  buildFull(lead);
+  document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+function palaceReport(name){
+  const p=palace(name),ms=mainStars(p);
+  const desc=ms.length?ms.map(s=>`${s.name}（${STAR_INFO[s.name][0]}）${s.sihua?'，逢化'+s.sihua:''}`).join('、'):'空宫，借对宫之力，'+starText(p);
+  const lucky=p.stars.filter(s=>s.kind==='lucky').map(s=>s.name);
+  const sha=p.stars.filter(s=>s.kind==='sha').map(s=>s.name);
+  let tip='';
+  if(p.stars.some(s=>s.sihua==='禄'))tip='化禄落此宫，是你一生顺风顺水、容易得助的领域，值得主动投入。';
+  else if(p.stars.some(s=>s.sihua==='忌'))tip='化忌落此宫，是你容易纠结、需要修的功课，慢一点、留余地，反而走得远。';
+  else if(p.stars.some(s=>s.sihua==='权'))tip='化权落此宫，你在此领域有掌控欲也有执行力，适合主动争取话语权。';
+  else if(p.stars.some(s=>s.sihua==='科'))tip='化科落此宫，你在此领域容易得名声与贵人，适合走专业与口碑路线。';
+  return `<p><b style="color:#f3d27a">${name}宫 · ${PALACE_INFO[name]||''}</b>（${p.gz}，大限${p.daxian[0]}-${p.daxian[1]}岁）：主星${desc}。`+
+    (lucky.length?`吉星${lucky.join('、')}来助，`:'')+(sha.length?`煞星${sha.join('、')}同宫，做事多留一手，`:'')+tip+'</p>';
+}
+function buildFull(lead){
+  const sihuaText=Object.entries(chart.sihua).map(([star,t])=>{
+    const p=chart.palaces.find(x=>x.stars.some(s=>s.name===star));
+    return `${star}化${t}入${p?p.name:'—'}宫`;}).join('；');
+  document.getElementById('fullBody').innerHTML=
+    palaceReport('财帛')+palaceReport('官禄')+palaceReport('夫妻')+palaceReport('迁移')+palaceReport('福德')+palaceReport('田宅')+
+    `<p><b style="color:#f3d27a">四化落点</b>：${sihuaText}。化禄是顺风、化权是掌控、化科是名声、化忌是功课，看四化落在哪一宫，就知道人生发力点与卡点在哪。</p>`+
+    `<p><b style="color:#f3d27a">行动建议</b>：顺着${lead}的性子做事，别逆着命盘硬拧；化禄宫多投入，化忌宫多留余地。大限每十年换一宫，节奏对了，运气自然站在你这边。</p>`;
+}
+if(new URLSearchParams(location.search).has('demo'))run(true);
+async function sha256(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));
+  return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+async function unlock(){
+  const code=document.getElementById('code').value.trim().toUpperCase();
+  const h=await sha256(code);
+  if(CODE_HASHES.includes(h)||h===DEMO_HASH){
+    document.getElementById('fullReport').classList.remove('locked');
+    document.getElementById('unlockMsg').textContent='解锁成功，完整报告已打开。';
+    document.getElementById('fullReport').scrollIntoView({behavior:'smooth'});
+  }else document.getElementById('unlockMsg').textContent='授权码不正确，请核对后重试（注意字母与数字）。';
+}
+</script></body></html>
