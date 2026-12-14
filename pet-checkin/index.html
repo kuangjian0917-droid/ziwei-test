@@ -1,100 +1,730 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>作业打卡养宠物 · 家庭版</title>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>团团的作业小屋 · 作业打卡养宠物</title>
 <style>
-*{box-sizing:border-box;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-body{margin:0;background:linear-gradient(180deg,#fff7e8,#ffeef5);color:#3a2a1a}
-.wrap{max-width:480px;margin:0 auto;padding:16px}
-h1{text-align:center;font-size:24px;margin:8px 0 2px}.sub{text-align:center;color:#8a6d4f;font-size:13px;margin-bottom:14px}
-.card{background:#fff;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 4px 16px rgba(180,120,60,.12)}
-.pet{text-align:center}.pet svg{transition:transform .4s}
-.lv{font-size:18px;font-weight:700}.bar{height:12px;background:#f3e2cc;border-radius:8px;overflow:hidden;margin:8px 0}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb347,#ff7b9c);width:0;transition:width .5s}
-.stats{display:flex;justify-content:space-around;text-align:center;font-size:13px}.stats b{font-size:20px;display:block}
-.task{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid #f7ead8}
-.task:last-child{border:0}.task span{flex:1}.task small{color:#b07d4f}
-button{border:0;border-radius:999px;padding:9px 16px;background:#ff8a5c;color:#fff;font-weight:700;cursor:pointer}
-button:disabled{background:#ddd;color:#999}button.ghost{background:#fff3e6;color:#c96a2e}
-input,select{padding:10px;border:1px solid #ecd9c0;border-radius:10px;width:100%;margin:4px 0}
-.row{display:flex;gap:8px}.row>*{flex:1}
-.shop{display:grid;grid-template-columns:1fr 1fr;gap:10px}.item{background:#fff8ef;border-radius:14px;padding:12px;text-align:center}
-#lock{position:fixed;inset:0;background:rgba(60,40,20,.55);display:flex;align-items:center;justify-content:center;z-index:9}
-#lock .card{width:88%;max-width:360px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#3a2a1a;color:#fff;padding:10px 18px;border-radius:999px;display:none;z-index:10}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#5b3a1e;--sub:#a97c50;--cream:#fff8ec;--orange:#ff9a3d;--orange2:#ff7a45;--pink:#ff7d9c;--green:#58c472;--gold:#ffc93d;--card:#fff;--line:#f6e3c8}
+body{margin:0;font-family:"PingFang SC","Microsoft YaHei",-apple-system,sans-serif;color:var(--ink);
+background:radial-gradient(900px 500px at 50% -120px,#ffe9bd,#fff3df 55%,#ffe8d2);min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:0}
+input{font-family:inherit}
+.app{max-width:480px;margin:0 auto;padding:14px 14px 96px}
+.top{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 12px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-badge{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#ffb25e,#ff7a45);
+display:grid;place-items:center;box-shadow:0 4px 0 #e05f2a,0 10px 18px rgba(255,122,69,.35)}
+.logo h1{font-size:19px;margin:0;letter-spacing:.5px}
+.logo p{margin:1px 0 0;font-size:12px;color:var(--sub)}
+.pill{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:999px;
+padding:7px 12px;font-weight:800;font-size:14px;box-shadow:0 3px 0 #f0dcbc}
+.pill .star{color:var(--gold);font-size:17px;text-shadow:0 1px 0 #e8a812}
+/* ===== 儿童房主视觉 ===== */
+.room{position:relative;border-radius:30px;overflow:hidden;border:3px solid #fff;
+box-shadow:0 14px 34px rgba(214,140,60,.28),inset 0 0 0 2px #ffe3ba;
+background:linear-gradient(180deg,#ffedb8 0%,#ffe3ae 46%,#ffd9a0 62%,#f7bd7f 62.2%,#eaa866 100%);height:392px}
+.room:before{content:"";position:absolute;inset:0;background:
+radial-gradient(220px 150px at 82% 16%,rgba(255,255,255,.75),transparent 70%),
+radial-gradient(300px 200px at 12% 8%,rgba(255,214,140,.6),transparent 70%)}
+.window{position:absolute;top:26px;right:22px;width:118px;height:132px;border-radius:18px;
+background:linear-gradient(180deg,#bfe6ff,#e8f7ff 70%,#d8f3d0);border:7px solid #fff7ea;
+box-shadow:0 8px 18px rgba(180,120,50,.25),inset 0 0 0 2px #f3d9ae}
+.window:before,.window:after{content:"";position:absolute;background:#fff7ea}
+.window:before{left:50%;top:0;width:6px;height:100%;transform:translateX(-50%)}
+.window:after{top:50%;left:0;height:6px;width:100%;transform:translateY(-50%)}
+.sun{position:absolute;top:12px;left:12px;width:34px;height:34px;border-radius:50%;
+background:radial-gradient(circle at 38% 35%,#fff3b0,#ffd93d 65%,#ffb703);box-shadow:0 0 22px #ffd93d}
+.cloud{position:absolute;background:#fff;border-radius:999px;opacity:.95}
+.cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%}
+.c1{width:44px;height:15px;top:52px;right:10px}.c1:before{width:22px;height:22px;top:-11px;left:7px}.c1:after{width:16px;height:16px;top:-7px;right:6px}
+.shelf{position:absolute;top:44px;left:20px;width:104px}
+.shelf .books{display:flex;gap:4px;align-items:flex-end;padding:0 6px}
+.book{width:15px;border-radius:4px 4px 2px 2px;box-shadow:inset -3px 0 rgba(0,0,0,.08)}
+.shelf .board{height:9px;border-radius:5px;background:linear-gradient(#c98a4b,#a96f35);box-shadow:0 4px 8px rgba(150,95,40,.35)}
+.plant{position:absolute;left:24px;bottom:74px;width:52px;text-align:center}
+.plant .leaves{font-size:0}.plant svg{display:block;margin:0 auto}
+.pot{width:40px;height:34px;margin:-4px auto 0;background:linear-gradient(180deg,#ff9a6b,#f2764a);
+border-radius:6px 6px 16px 16px;box-shadow:inset 0 -8px rgba(0,0,0,.08)}
+.lamp{position:absolute;right:30px;bottom:78px;width:46px;text-align:center}
+.lamp .shade{width:46px;height:34px;margin:0 auto;background:linear-gradient(180deg,#fff1c9,#ffd98a);
+clip-path:polygon(22% 0,78% 0,100% 100%,0 100%);filter:drop-shadow(0 6px 10px rgba(255,190,80,.65))}
+.lamp .stem{width:6px;height:42px;margin:0 auto;background:#b07a45;border-radius:3px}
+.lamp .base{width:30px;height:8px;margin:0 auto;background:#96633a;border-radius:99px}
+.rug{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:286px;height:74px;border-radius:50%;
+background:radial-gradient(ellipse at center,#fff0d6 0 34%,#ffd9ae 35% 58%,#ffb98a 59% 78%,#ff9d76 79%);
+box-shadow:0 10px 20px rgba(180,105,45,.28)}
+.bunting{position:absolute;top:0;left:0;width:100%;height:52px;pointer-events:none}
+.floor-line{position:absolute;left:0;right:0;bottom:148px;height:3px;background:rgba(255,255,255,.45)}
+/* 宠物 */
+.pet-wrap{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);width:238px;text-align:center;z-index:3}
+.pet-shadow{width:150px;height:26px;margin:-16px auto 0;border-radius:50%;background:rgba(160,90,35,.28);filter:blur(3px)}
+#pet{width:238px;height:238px;overflow:visible;animation:breathe 3.2s ease-in-out infinite;transform-origin:50% 88%}
+@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,.985)}}
+#pet.happy{animation:hop .62s cubic-bezier(.34,1.56,.64,1)}
+@keyframes hop{0%{transform:translateY(0) scale(1,1)}35%{transform:translateY(-26px) scale(.96,1.05)}65%{transform:translateY(0) scale(1.06,.92)}100%{transform:translateY(0) scale(1,1)}}
+.tail{transform-origin:158px 168px;animation:wag 2.4s ease-in-out infinite}
+@keyframes wag{0%,100%{transform:rotate(0)}50%{transform:rotate(9deg)}}
+.ear-l{transform-origin:66px 62px;animation:twitch 5s ease-in-out infinite}
+@keyframes twitch{0%,88%,100%{transform:rotate(0)}92%{transform:rotate(-7deg)}96%{transform:rotate(3deg)}}
+.eye{transform-origin:center;animation:blink 4.6s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.arm-r{transform-origin:158px 150px}
+#pet.happy .arm-r{animation:wave .62s ease-in-out}
+@keyframes wave{0%,100%{transform:rotate(0)}40%{transform:rotate(-38deg)}70%{transform:rotate(-14deg)}}
+.speech{position:absolute;top:18px;left:50%;transform:translateX(-50%);z-index:4;background:#fff;
+border-radius:18px;padding:9px 16px;font-weight:800;font-size:14.5px;white-space:nowrap;max-width:92%;
+box-shadow:0 6px 16px rgba(190,120,55,.25);border:2px solid #ffe7c4}
+.speech:after{content:"";position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);
+border:9px solid transparent;border-top-color:#fff;border-bottom:0}
+.heart-float{position:absolute;z-index:5;pointer-events:none;font-size:22px;color:#ff6b8f;
+text-shadow:0 2px 6px rgba(255,107,143,.5);animation:floatUp 1.5s ease-out forwards}
+@keyframes floatUp{0%{opacity:0;transform:translateY(8px) scale(.6)}18%{opacity:1}100%{opacity:0;transform:translateY(-96px) scale(1.25) rotate(10deg)}}
+.food-fly{position:absolute;z-index:6;pointer-events:none;animation:flyFood .85s cubic-bezier(.3,.7,.4,1) forwards}
+@keyframes flyFood{0%{opacity:0;transform:translate(0,26px) scale(.5) rotate(-16deg)}22%{opacity:1}
+100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(1.05) rotate(14deg)}}
+.spark{position:absolute;z-index:5;pointer-events:none;color:var(--gold);animation:sparkPop 1s ease-out forwards;text-shadow:0 0 8px #ffd93d}
+@keyframes sparkPop{0%{opacity:0;transform:scale(.3)}30%{opacity:1}100%{opacity:0;transform:translateY(-54px) scale(1.3) rotate(40deg)}}
+/* 状态条 */
+.status{margin-top:14px;background:var(--card);border-radius:26px;padding:16px 18px 14px;
+box-shadow:0 10px 26px rgba(214,140,60,.16);border:2px solid #fff2dd}
+.status-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pet-name{font-size:20px;font-weight:900}
+.lv-badge{background:linear-gradient(145deg,#ffb25e,#ff7a45);color:#fff;font-size:12.5px;font-weight:900;
+border-radius:999px;padding:5px 11px;box-shadow:0 3px 0 #e05f2a;white-space:nowrap}
+.stage{font-size:12.5px;color:var(--sub);margin-top:2px}
+.progress-wrap{margin-top:12px}
+.progress-label{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--sub);margin-bottom:6px}
+.progress{position:relative;height:24px;border-radius:999px;background:#fdeeda;border:2px solid #f6dfba;overflow:visible}
+.progress-fill{position:relative;height:100%;border-radius:999px;width:0;transition:width .9s cubic-bezier(.34,1.3,.64,1);
+background:linear-gradient(90deg,#ffb25e,#ff8a5c 55%,#ff7d9c);box-shadow:inset 0 -5px rgba(0,0,0,.07),inset 0 4px rgba(255,255,255,.45)}
+.progress-fill:after{content:"♥";position:absolute;right:-11px;top:50%;transform:translateY(-52%);
+width:30px;height:30px;border-radius:50%;background:#fff;color:#ff6b8f;display:grid;place-items:center;
+font-size:16px;box-shadow:0 3px 8px rgba(255,107,143,.4);border:2px solid #ffd3de}
+.progress-stars{display:flex;justify-content:space-between;margin-top:7px;color:#f3cf9a;font-size:13px;padding:0 2px}
+.progress-stars .on{color:var(--gold);text-shadow:0 1px 0 #e8a812}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px}
+.stat{background:var(--cream);border:2px solid #fbeed3;border-radius:18px;padding:10px 4px;text-align:center}
+.stat b{display:block;font-size:21px;line-height:1.15}
+.stat span{font-size:12px;color:var(--sub);font-weight:700}
+.week{display:flex;justify-content:space-between;margin-top:13px;padding:0 4px}
+.day{text-align:center;font-size:11.5px;color:var(--sub);font-weight:700}
+.day i{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 3px;border-radius:50%;
+background:#fdeeda;border:2px solid #f6dfba;font-style:normal;font-size:15px;color:#e5c491}
+.day.done i{background:linear-gradient(145deg,#7ed491,#58c472);border-color:#58c472;color:#fff;box-shadow:0 3px 0 #3f9e57}
+.day.today i{border-color:var(--orange);color:var(--orange2);background:#fff}
+.day.done.today i{color:#fff}
+/* 卡片与列表 */
+.card{background:var(--card);border-radius:26px;padding:18px;margin-top:14px;
+box-shadow:0 10px 26px rgba(214,140,60,.14);border:2px solid #fff2dd}
+.card h2{margin:0 0 4px;font-size:18px;display:flex;align-items:center;gap:8px}
+.card .hint{font-size:12.5px;color:var(--sub);margin:0 0 12px}
+.task{display:flex;align-items:center;gap:12px;padding:12px 10px;border-radius:20px;background:var(--cream);
+border:2px solid #fbeed3;margin-bottom:10px;transition:.25s}
+.task.done{background:#eef9ef;border-color:#cdeed4}
+.task-icon{flex:0 0 50px;width:50px;height:50px;border-radius:17px;display:grid;place-items:center;
+font-size:23px;font-weight:900;color:#fff;box-shadow:inset 0 -5px rgba(0,0,0,.1),0 4px 8px rgba(0,0,0,.08)}
+.task-main{flex:1;min-width:0}
+.task-name{font-weight:900;font-size:15.5px;word-break:break-all}
+.task.done .task-name{color:#7ba883;text-decoration:line-through;text-decoration-thickness:2px}
+.task-meta{font-size:12.5px;color:var(--sub);margin-top:2px;font-weight:700}
+.task-meta .pts{color:#f08a2e}
+.btn{border-radius:999px;padding:11px 18px;font-weight:900;font-size:14.5px;color:#fff;
+background:linear-gradient(180deg,#ffa04d,#ff7a45);box-shadow:0 4px 0 #dd5c28,0 8px 14px rgba(255,122,69,.3);transition:.12s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #dd5c28}
+.btn.green{background:linear-gradient(180deg,#6fd68a,#45b862);box-shadow:0 4px 0 #33924c,0 8px 14px rgba(88,196,114,.3)}
+.btn.green:active{box-shadow:0 1px 0 #33924c}
+.btn:disabled{background:#e9e2d6;color:#b3a48d;box-shadow:0 4px 0 #d8cdb8;cursor:default}
+.btn.ghost{background:#fff3e0;color:#d96f26;box-shadow:0 4px 0 #f0d3a8}
+.btn.ghost:active{box-shadow:0 1px 0 #f0d3a8}
+.btn.block{width:100%}
+.del{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#fff;color:#d8b58c;font-size:16px;font-weight:900}
+.row{display:flex;gap:9px}.row>*{flex:1}
+.field{width:100%;padding:13px 14px;border:2px solid #f3dfbd;border-radius:16px;font-size:15px;background:#fffdf8;color:var(--ink);outline:none}
+.field:focus{border-color:var(--orange)}
+select.field{appearance:none}
+label.flabel{display:block;font-size:12.5px;font-weight:900;color:var(--sub);margin:12px 0 6px}
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{position:relative;background:linear-gradient(180deg,#fffdf8,#fff4e0);border:2px solid #fbe3ba;
+border-radius:22px;padding:16px 12px 14px;text-align:center;overflow:hidden}
+.item:before{content:"";position:absolute;top:-26px;right:-26px;width:64px;height:64px;border-radius:50%;background:#ffe9c4}
+.item-icon{position:relative;width:58px;height:58px;margin:0 auto 8px;border-radius:20px;display:grid;place-items:center;
+font-size:27px;color:#fff;box-shadow:inset 0 -6px rgba(0,0,0,.1)}
+.item-name{position:relative;font-weight:900;font-size:15px;min-height:20px}
+.item-price{position:relative;color:#f08a2e;font-weight:900;font-size:13.5px;margin:4px 0 10px}
+.item .btn{position:relative;padding:9px 20px}
+.log-item{display:flex;gap:10px;padding:10px 2px;border-bottom:1.5px dashed #f6e3c8;font-size:13.5px;align-items:center}
+.log-item:last-child{border:0}
+.log-item .t{color:var(--sub);font-size:12px;flex:0 0 74px}
+.empty{text-align:center;color:var(--sub);font-size:13.5px;padding:16px 0}
+/* 底部导航 */
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));
+width:min(452px,calc(100% - 24px));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
+border-radius:26px;box-shadow:0 14px 34px rgba(180,110,45,.3);border:2px solid #ffedd2;
+display:grid;grid-template-columns:repeat(4,1fr);padding:8px;z-index:20}
+.nav button{background:none;border-radius:19px;padding:8px 0 6px;font-size:12px;font-weight:900;color:#c39a6b}
+.nav button .ic{display:block;font-size:21px;line-height:1.25}
+.nav button.on{background:linear-gradient(180deg,#fff1da,#ffe4bd);color:#e06a1f}
+.page{display:none}.page.on{display:block;animation:pageIn .3s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* 弹窗 */
+.mask{position:fixed;inset:0;background:rgba(93,58,25,.55);backdrop-filter:blur(3px);z-index:50;
+display:none;align-items:center;justify-content:center;padding:20px}
+.mask.on{display:flex}
+.modal{background:#fff;border-radius:30px;padding:26px 22px;width:100%;max-width:372px;text-align:center;
+box-shadow:0 24px 50px rgba(90,50,10,.35);animation:pop .32s cubic-bezier(.34,1.56,.64,1);max-height:88vh;overflow:auto}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(16px)}to{opacity:1;transform:none}}
+.modal h2{margin:6px 0 8px;font-size:21px}
+.modal p{color:var(--sub);font-size:14px;line-height:1.65;margin:0 0 16px}
+.pin-dots{display:flex;justify-content:center;gap:12px;margin:16px 0 20px}
+.pin-dots i{width:17px;height:17px;border-radius:50%;border:2.5px solid #f0d3a8;background:#fff8ec;transition:.15s}
+.pin-dots i.fill{background:var(--orange);border-color:var(--orange);transform:scale(1.15)}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;max-width:252px;margin:0 auto 18px}
+.pin-pad button{height:58px;border-radius:19px;background:var(--cream);border:2px solid #fbe3ba;
+font-size:22px;font-weight:900;color:var(--ink);box-shadow:0 4px 0 #f0dcbc;transition:.1s}
+.pin-pad button:active{transform:translateY(3px);box-shadow:0 1px 0 #f0dcbc;background:#ffe9c9}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,16px);background:#5b3a1e;color:#fff;
+padding:12px 20px;border-radius:999px;font-weight:800;font-size:14px;opacity:0;pointer-events:none;
+transition:.3s;z-index:60;box-shadow:0 12px 26px rgba(90,50,10,.35);max-width:90%;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.confetti{position:fixed;top:-14px;z-index:70;pointer-events:none;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(680deg);opacity:.85}}
+.levelup-pet{width:150px;height:150px;margin:0 auto}
+.switch-row{display:flex;align-items:center;justify-content:space-between;padding:13px 2px;border-bottom:1.5px dashed #f6e3c8;font-weight:800;font-size:15px}
+.switch{width:56px;height:32px;border-radius:999px;background:#eadbc2;position:relative;transition:.25s;flex:0 0 auto}
+.switch:after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:.25s}
+.switch.on{background:var(--green)}.switch.on:after{left:27px}
+.danger{color:#e05252!important}
+@media(max-width:360px){.room{height:356px}.pet-wrap{width:208px}#pet{width:208px;height:208px}.speech{font-size:13px}}
 </style></head><body>
-<div id="lock"><div class="card"><h2 style="text-align:center">激活你的小宠物</h2>
-<p style="font-size:13px;color:#8a6d4f">输入购买后收到的授权码，一码一台设备，终身可用。</p>
-<input id="code" placeholder="授权码，如 PET-XXXX-XXXX">
-<button style="width:100%" onclick="activate()">激活开始</button>
-<p style="font-size:12px;text-align:center;color:#bbb">演示码 PET-DEMO-2026 可体验</p></div></div>
+<div class="app">
+ <div class="top">
+  <div class="logo">
+   <div class="logo-badge"><svg width="28" height="28" viewBox="0 0 48 48"><path d="M10 16 L6 5 L19 11 Z M38 16 L42 5 L29 11 Z" fill="#fff3df"/><circle cx="24" cy="27" r="16" fill="#fff3df"/><circle cx="18" cy="26" r="2.4" fill="#8a4d1c"/><circle cx="30" cy="26" r="2.4" fill="#8a4d1c"/><path d="M21 32 Q24 35 27 32" stroke="#e06a1f" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="13.5" cy="31" r="3" fill="#ffb3c2"/><circle cx="34.5" cy="31" r="3" fill="#ffb3c2"/></svg></div>
+   <div><h1>团团的作业小屋</h1><p>写完作业，才能喂饱它</p></div>
+  </div>
+  <div class="pill"><span class="star">★</span><span id="pillPoints">0</span></div>
+ </div>
 
-<div class="wrap">
-<h1>作业打卡养宠物</h1><div class="sub">完成任务喂饱它 · 家长确认才算数</div>
-<div class="card pet">
-<svg id="petSvg" width="170" height="170" viewBox="0 0 200 200">
-<ellipse cx="100" cy="168" rx="58" ry="12" fill="#f3ddc0"/>
-<path d="M55 62 L40 22 L82 42 Z" fill="#ffb26b"/><path d="M145 62 L160 22 L118 42 Z" fill="#ffb26b"/>
-<path d="M58 58 L50 34 L74 46 Z" fill="#ffd9c2"/><path d="M142 58 L150 34 L126 46 Z" fill="#ffd9c2"/>
-<circle cx="100" cy="102" r="62" fill="#ffc98a"/>
-<circle cx="78" cy="98" r="7" fill="#3a2a1a"/><circle cx="122" cy="98" r="7" fill="#3a2a1a"/>
-<circle cx="80" cy="95" r="2.4" fill="#fff"/><circle cx="124" cy="95" r="2.4" fill="#fff"/>
-<path d="M94 114 Q100 120 106 114" stroke="#c96a2e" stroke-width="3" fill="none" stroke-linecap="round"/>
-<circle cx="62" cy="114" r="9" fill="#ffb3c2" opacity=".8"/><circle cx="138" cy="114" r="9" fill="#ffb3c2" opacity=".8"/>
-<path d="M28 104 H52 M30 118 L52 112 M172 104 H148 M170 118 L148 112" stroke="#d99a5c" stroke-width="3" stroke-linecap="round"/>
-</svg>
-<div class="lv" id="petName">团团 · Lv.1 幼崽期</div>
-<div class="bar"><i id="expBar"></i></div>
-<div class="stats"><div><b id="exp">0</b>成长值</div><div><b id="points">0</b>心愿积分</div><div><b id="streak">0</b>连续打卡天</div></div>
-<p id="mood" style="color:#c96a2e;font-size:14px">团团饿啦，完成一项任务喂它吧</p>
+ <!-- 首页 -->
+ <section class="page on" id="page-home">
+  <div class="room" id="room">
+   <svg class="bunting" viewBox="0 0 480 52" preserveAspectRatio="none">
+    <path d="M0 4 Q240 44 480 4" stroke="#e8a86b" stroke-width="2.5" fill="none"/>
+    <g><path d="M52 14 l20 3 -9 20 Z" fill="#ff8fab"/><path d="M112 21 l20 2 -9 20 Z" fill="#ffd93d"/>
+    <path d="M172 25 l20 1 -9 20 Z" fill="#7ed491"/><path d="M232 27 l20 0 -9 20 Z" fill="#6ec6ff"/>
+    <path d="M292 25 l20 -1 -9 20 Z" fill="#ff9a6b"/><path d="M352 21 l20 -2 -9 20 Z" fill="#c39bff"/>
+    <path d="M408 14 l20 -3 -9 20 Z" fill="#ff8fab"/></g></svg>
+   <div class="window"><div class="sun"></div><div class="cloud c1"></div></div>
+   <div class="shelf"><div class="books">
+    <div class="book" style="height:44px;background:#ff8fab"></div><div class="book" style="height:52px;background:#58c472"></div>
+    <div class="book" style="height:40px;background:#ffd93d"></div><div class="book" style="height:48px;background:#6ec6ff"></div>
+    <div class="book" style="height:42px;background:#ff9a6b;transform:rotate(9deg);transform-origin:bottom"></div>
+   </div><div class="board"></div></div>
+   <div class="floor-line"></div>
+   <div class="plant"><svg width="54" height="58" viewBox="0 0 54 58">
+    <path d="M27 56 C27 36 26 24 18 12 M27 56 C27 34 30 20 40 10 M27 56 C27 40 27 26 27 8" stroke="#4da95e" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="15" cy="12" rx="9" ry="5.5" fill="#6fce7e" transform="rotate(-32 15 12)"/>
+    <ellipse cx="42" cy="10" rx="9" ry="5.5" fill="#58c472" transform="rotate(28 42 10)"/>
+    <ellipse cx="27" cy="7" rx="6" ry="9" fill="#7ed491"/></svg><div class="pot"></div></div>
+   <div class="lamp"><div class="shade"></div><div class="stem"></div><div class="base"></div></div>
+   <div class="rug"></div>
+   <div class="speech" id="speech">团团饿啦，完成一项任务喂它吧</div>
+   <div class="pet-wrap">
+    <svg id="pet" viewBox="0 0 240 240" aria-label="奶油橘小猫团团">
+     <defs>
+      <radialGradient id="fur" cx="42%" cy="32%" r="78%">
+       <stop offset="0%" stop-color="#ffe3ba"/><stop offset="45%" stop-color="#ffc98a"/>
+       <stop offset="82%" stop-color="#ffab5e"/><stop offset="100%" stop-color="#f79445"/></radialGradient>
+      <radialGradient id="belly" cx="50%" cy="36%" r="72%">
+       <stop offset="0%" stop-color="#fffaf0"/><stop offset="100%" stop-color="#ffe8cb"/></radialGradient>
+      <radialGradient id="cheek" cx="50%" cy="50%" r="50%">
+       <stop offset="0%" stop-color="#ffb3c2" stop-opacity=".95"/><stop offset="100%" stop-color="#ffb3c2" stop-opacity="0"/></radialGradient>
+      <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+       <stop offset="0%" stop-color="#ffe27a"/><stop offset="100%" stop-color="#ffb703"/></linearGradient>
+     </defs>
+     <path class="tail" d="M168 186 C206 182 216 146 198 124 C210 152 196 172 168 172 Z" fill="url(#fur)"/>
+     <path d="M196 132 q7 8 6 18 M202 148 q4 9 0 18" stroke="#e8823a" stroke-width="5" fill="none" stroke-linecap="round" opacity=".65"/>
+     <ellipse cx="86" cy="216" rx="27" ry="14" fill="url(#fur)"/>
+     <ellipse cx="154" cy="216" rx="27" ry="14" fill="url(#fur)"/>
+     <path d="M72 214 v7 M84 216 v7 M142 216 v7 M154 214 v7" stroke="#e8823a" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+     <ellipse cx="120" cy="178" rx="57" ry="48" fill="url(#fur)"/>
+     <ellipse cx="120" cy="190" rx="36" ry="34" fill="url(#belly)"/>
+     <path d="M70 152 q-20 22 -10 42 q4 9 15 6 q10 -3 9 -16 l-3 -24 Z" fill="url(#fur)"/>
+     <g class="arm-r"><path d="M170 152 q20 22 10 42 q-4 9 -15 6 q-10 -3 -9 -16 l3 -24 Z" fill="url(#fur)"/></g>
+     <g class="ear-l"><path d="M64 66 L46 16 Q45 8 53 12 L96 36 Q76 44 64 66Z" fill="url(#fur)"/>
+      <path d="M63 54 L54 27 L82 41 Q70 45 63 54Z" fill="#ffc2cd"/></g>
+     <path d="M176 66 L194 16 Q195 8 187 12 L144 36 Q164 44 176 66Z" fill="url(#fur)"/>
+     <path d="M177 54 L186 27 L158 41 Q170 45 177 54Z" fill="#ffc2cd"/>
+     <circle cx="120" cy="98" r="66" fill="url(#fur)"/>
+     <path d="M96 40 q3 10 0 18 M120 34 q2 11 0 20 M144 40 q-3 10 0 18" stroke="#e8823a" stroke-width="6" fill="none" stroke-linecap="round" opacity=".55"/>
+     <ellipse cx="120" cy="122" rx="34" ry="25" fill="url(#belly)" opacity=".92"/>
+     <g id="eyesOpen">
+      <g class="eye" style="transform-origin:92px 98px"><ellipse cx="92" cy="98" rx="9.5" ry="12" fill="#4a2c14"/>
+       <circle cx="95.5" cy="93" r="3.6" fill="#fff"/><circle cx="89" cy="103" r="1.8" fill="#fff" opacity=".9"/></g>
+      <g class="eye" style="transform-origin:148px 98px"><ellipse cx="148" cy="98" rx="9.5" ry="12" fill="#4a2c14"/>
+       <circle cx="151.5" cy="93" r="3.6" fill="#fff"/><circle cx="145" cy="103" r="1.8" fill="#fff" opacity=".9"/></g>
+     </g>
+     <g id="eyesHappy" style="display:none" stroke="#4a2c14" stroke-width="5.5" fill="none" stroke-linecap="round">
+      <path d="M80 100 Q92 86 104 100"/><path d="M136 100 Q148 86 160 100"/></g>
+     <path d="M114 114 Q120 110 126 114 Q124 121 120 121 Q116 121 114 114Z" fill="#ff7d9c"/>
+     <path id="mouth" d="M120 121 Q120 129 111 129 M120 121 Q120 129 129 129" stroke="#b05a2a" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+     <ellipse cx="72" cy="118" rx="15" ry="10" fill="url(#cheek)"/>
+     <ellipse cx="168" cy="118" rx="15" ry="10" fill="url(#cheek)"/>
+     <g stroke="#d98d4e" stroke-width="3" stroke-linecap="round" opacity=".8">
+      <path d="M34 106 L58 110 M36 122 L58 118 M206 106 L182 110 M204 122 L182 118"/></g>
+     <g id="accBow" style="display:none">
+      <path d="M158 40 L132 26 Q126 42 132 56 Z M158 40 L184 26 Q190 42 184 56 Z" fill="#ff7d9c"/>
+      <circle cx="158" cy="41" r="9" fill="#ff5c85"/><circle cx="155" cy="38" r="3" fill="#ffc2d1"/></g>
+     <g id="accScarf" style="display:none">
+      <path d="M76 148 Q120 168 164 148 L160 168 Q120 186 80 168 Z" fill="#58c472"/>
+      <path d="M146 162 l6 34 l14 -4 l-8 -32 Z" fill="#45b862"/>
+      <path d="M86 156 h68" stroke="#8fe0a2" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/></g>
+     <g id="accGlasses" style="display:none" fill="none" stroke="#7a4a21" stroke-width="4.5">
+      <circle cx="92" cy="98" r="21"/><circle cx="148" cy="98" r="21"/><path d="M113 96 Q120 90 127 96"/></g>
+     <g id="accCrown" style="display:none">
+      <path d="M88 42 L92 12 L110 30 L120 6 L130 30 L148 12 L152 42 Q120 52 88 42Z" fill="url(#gold)"
+       stroke="#e89b00" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="92" cy="11" r="5" fill="#ffd93d"/><circle cx="120" cy="5" r="5.5" fill="#ffd93d"/><circle cx="148" cy="11" r="5" fill="#ffd93d"/>
+      <circle cx="104" cy="36" r="4.5" fill="#ff7d9c"/><circle cx="120" cy="39" r="5" fill="#6ec6ff"/><circle cx="136" cy="36" r="4.5" fill="#7ed491"/></g>
+     <g id="accStar" style="display:none">
+      <path d="M120 158 l5.5 11 12 1.6 -8.8 8.4 2.2 11.9 -10.9 -5.8 -10.9 5.8 2.2 -11.9 -8.8 -8.4 12 -1.6Z"
+       fill="url(#gold)" stroke="#e89b00" stroke-width="2" stroke-linejoin="round"/></g>
+    </svg>
+    <div class="pet-shadow"></div>
+   </div>
+  </div>
+
+  <div class="status">
+   <div class="status-head">
+    <div><span class="pet-name" id="petNameLabel">团团</span>
+     <div class="stage" id="stageLabel">幼崽期 · 陪你写作业的第 1 天</div></div>
+    <div class="lv-badge" id="lvBadge">Lv.1</div>
+   </div>
+   <div class="progress-wrap">
+    <div class="progress-label"><span>♥ 成长进度</span><span id="progressText">0 / 60</span></div>
+    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-stars" id="progressStars"></div>
+   </div>
+   <div class="stats">
+    <div class="stat"><b id="statExp">0</b><span>成长值</span></div>
+    <div class="stat"><b id="statPoints">0</b><span>心愿积分 ★</span></div>
+    <div class="stat"><b id="statStreak">0</b><span>连续打卡天</span></div>
+   </div>
+   <div class="week" id="weekRow"></div>
+  </div>
+
+  <div class="card">
+   <h2>🍚 今日喂食任务</h2>
+   <p class="hint">完成一项，家长确认后就能喂团团一口。</p>
+   <div id="homeTasks"></div>
+   <button class="btn ghost block" onclick="goPage('tasks')">去任务页添加 / 管理任务</button>
+  </div>
+ </section>
+
+ <!-- 任务 -->
+ <section class="page" id="page-tasks">
+  <div class="card" style="margin-top:0">
+   <h2>📚 今日任务</h2>
+   <p class="hint" id="taskSummary">家长确认才算完成，积分和成长值一起到账。</p>
+   <div id="taskList"></div>
+  </div>
+  <div class="card">
+   <h2>✏️ 家长添加任务</h2>
+   <p class="hint">比如背单词、练字、跳绳，按难度给积分。</p>
+   <label class="flabel">任务名称</label>
+   <input class="field" id="newTaskName" maxlength="24" placeholder="如：背 10 个英语单词">
+   <div class="row">
+    <div><label class="flabel">积分</label>
+     <select class="field" id="newTaskPts">
+      <option value="5">5 分 · 小任务</option><option value="8">8 分</option>
+      <option value="10" selected>10 分 · 常规</option><option value="15">15 分</option>
+      <option value="20">20 分 · 大任务</option></select></div>
+    <div><label class="flabel">图标</label>
+     <select class="field" id="newTaskIcon">
+      <option value="语">语文</option><option value="数">数学</option><option value="英">英语</option>
+      <option value="读">阅读</option><option value="写">练字</option><option value="动">运动</option>
+      <option value="家">家务</option><option value="艺">艺术</option><option value="★">其他</option></select></div>
+   </div>
+   <div style="height:14px"></div>
+   <button class="btn block" onclick="addTask()">+ 添加到今日任务</button>
+  </div>
+  <div class="card">
+   <h2>🏆 成长记录</h2>
+   <p class="hint">最近的喂食和兑换都在这里。</p>
+   <div id="logList"></div>
+  </div>
+ </section>
+
+ <!-- 小铺 -->
+ <section class="page" id="page-shop">
+  <div class="card" style="margin-top:0">
+   <h2>🎁 心愿小铺</h2>
+   <p class="hint">攒够积分，家长确认后兑换。当前积分 <b id="shopPoints" style="color:#f08a2e">0 ★</b></p>
+   <div class="shop" id="shopList"></div>
+  </div>
+  <div class="card">
+   <h2>💝 家长添加心愿</h2>
+   <p class="hint">把孩子真正想要的放进来，攒积分更有劲。</p>
+   <label class="flabel">心愿名称</label>
+   <input class="field" id="newWishName" maxlength="18" placeholder="如：周末去动物园">
+   <div class="row">
+    <div><label class="flabel">需要积分</label>
+     <input class="field" id="newWishPts" type="number" min="10" max="9999" value="100"></div>
+    <div><label class="flabel">图标</label>
+     <select class="field" id="newWishIcon">
+      <option value="🎁">礼物</option><option value="🎬">动画电影</option><option value="🍦">好吃的</option>
+      <option value="🎠">出游</option><option value="🧸">玩具</option><option value="📖">绘本</option>
+      <option value="⚽">运动</option><option value="⭐">其他</option></select></div>
+   </div>
+   <div style="height:14px"></div>
+   <button class="btn block" onclick="addWish()">+ 放进心愿小铺</button>
+  </div>
+ </section>
+
+ <!-- 家长 -->
+ <section class="page" id="page-parent">
+  <div class="card" style="margin-top:0">
+   <h2>👨‍👩‍👧 家长中心</h2>
+   <p class="hint">改密码、改名字、重置，都需要先输家长密码。</p>
+   <div class="switch-row"><span>🔊 喂食音效</span>
+    <button class="switch on" id="soundSwitch" onclick="toggleSound()" aria-label="音效开关"></button></div>
+   <label class="flabel">宠物名字</label>
+   <div class="row"><input class="field" id="petNameInput" maxlength="6" placeholder="如：团团">
+    <button class="btn ghost" style="flex:0 0 104px" onclick="renamePet()">改名字</button></div>
+   <label class="flabel">新的家长密码（4-6 位数字）</label>
+   <div class="row"><input class="field" id="newPin" inputmode="numeric" maxlength="6" placeholder="默认 1234">
+    <button class="btn ghost" style="flex:0 0 104px" onclick="changePin()">改密码</button></div>
+  </div>
+  <div class="card">
+   <h2>🌞 每日打卡</h2>
+   <p class="hint">每天打开会自动刷新今日任务，连续打卡不断档。也可以手动开启新的一天。</p>
+   <button class="btn green block" onclick="resetDay(true)">开启新的一天（重置今日任务）</button>
+  </div>
+  <div class="card">
+   <h2>📊 本周小结</h2>
+   <p class="hint" id="weekSummary">—</p>
+   <div class="stats">
+    <div class="stat"><b id="sumDone">0</b><span>累计完成任务</span></div>
+    <div class="stat"><b id="sumRedeem">0</b><span>累计兑换心愿</span></div>
+    <div class="stat"><b id="sumDays">0</b><span>累计打卡天</span></div>
+   </div>
+  </div>
+  <div class="card">
+   <h2>⚠️ 数据管理</h2>
+   <p class="hint">数据只存在这台设备的浏览器里，不上传。清除后宠物、积分和记录都会消失。</p>
+   <button class="btn ghost block danger" onclick="wipeAll()">清除全部数据，重新开始</button>
+  </div>
+ </section>
 </div>
 
-<div class="card"><h3>今日任务</h3><div id="tasks"></div>
-<div class="row" style="margin-top:10px"><input id="newTask" placeholder="家长添加任务，如 背10个单词"><input id="newPts" type="number" value="10" style="flex:.35"></div>
-<button class="ghost" style="width:100%" onclick="addTask()">+ 添加任务</button></div>
+<nav class="nav">
+ <button class="on" data-page="home" onclick="goPage('home')"><span class="ic">🏠</span>小屋</button>
+ <button data-page="tasks" onclick="goPage('tasks')"><span class="ic">📚</span>任务</button>
+ <button data-page="shop" onclick="goPage('shop')"><span class="ic">🎁</span>心愿</button>
+ <button data-page="parent" onclick="goPage('parent')"><span class="ic">👨‍👩‍👧</span>家长</button>
+</nav>
 
-<div class="card"><h3>心愿小铺（家长可改）</h3><div class="shop" id="shop"></div></div>
+<!-- 激活 -->
+<div class="mask" id="lockMask">
+ <div class="modal">
+  <svg class="levelup-pet" viewBox="0 0 240 240">
+   <path d="M64 66 L46 16 Q45 8 53 12 L96 36 Q76 44 64 66Z" fill="#ffb26b"/>
+   <path d="M176 66 L194 16 Q195 8 187 12 L144 36 Q164 44 176 66Z" fill="#ffb26b"/>
+   <path d="M63 54 L54 27 L82 41 Q70 45 63 54Z" fill="#ffc2cd"/>
+   <path d="M177 54 L186 27 L158 41 Q170 45 177 54Z" fill="#ffc2cd"/>
+   <circle cx="120" cy="112" r="72" fill="#ffc98a"/>
+   <ellipse cx="120" cy="140" rx="38" ry="28" fill="#fff6e8"/>
+   <ellipse cx="90" cy="108" rx="9" ry="12" fill="#4a2c14"/><ellipse cx="150" cy="108" rx="9" ry="12" fill="#4a2c14"/>
+   <circle cx="93.5" cy="103" r="3.5" fill="#fff"/><circle cx="153.5" cy="103" r="3.5" fill="#fff"/>
+   <path d="M114 128 Q120 124 126 128 Q124 135 120 135 Q116 135 114 128Z" fill="#ff7d9c"/>
+   <path d="M120 135 Q120 143 111 143 M120 135 Q120 143 129 143" stroke="#b05a2a" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+   <ellipse cx="68" cy="130" rx="15" ry="10" fill="#ffb3c2" opacity=".75"/>
+   <ellipse cx="172" cy="130" rx="15" ry="10" fill="#ffb3c2" opacity=".75"/>
+   <path d="M120 196 l5 10 11 1.5 -8 7.6 2 10.9 -10 -5.3 -10 5.3 2 -10.9 -8 -7.6 11 -1.5Z" fill="#ffc93d"/>
+  </svg>
+  <h2>团团在等你回家</h2>
+  <p>输入购买后收到的授权码激活<br>一码一台设备，终身可用</p>
+  <input class="field" id="codeInput" placeholder="授权码，如 PET-XXXX-XXXX" style="text-align:center;font-weight:800;letter-spacing:1px;text-transform:uppercase">
+  <div style="height:14px"></div>
+  <button class="btn block" onclick="activate()">激活，开始养团团</button>
+  <p style="margin:14px 0 0;font-size:12.5px">演示码 PET-DEMO-2026 可先体验</p>
+ </div>
+</div>
 
-<div class="card"><h3>家长设置</h3>
-<div class="row"><input id="pin" placeholder="家长确认密码（默认1234）"><button class="ghost" onclick="setPin()">保存密码</button></div>
-<p style="font-size:12px;color:#999">孩子点「完成」后须家长输密码确认，积分才到账。数据只存在本机浏览器，不上传。</p>
-<button class="ghost" onclick="resetDay()">新的一天（重置今日任务）</button></div>
-</div><div class="toast" id="toast"></div>
+<!-- 家长确认 -->
+<div class="mask" id="pinMask">
+ <div class="modal" id="pinModal">
+  <div style="font-size:42px">🔐</div>
+  <h2 id="pinTitle">家长确认</h2>
+  <p id="pinDesc">请爸爸妈妈输入密码确认</p>
+  <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="pin-pad" id="pinPad"></div>
+  <button class="btn ghost block" onclick="closePin()">取消</button>
+ </div>
+</div>
 
+<!-- 升级 -->
+<div class="mask" id="levelMask">
+ <div class="modal">
+  <div style="font-size:46px">🎉</div>
+  <h2 id="levelTitle">团团升级啦！</h2>
+  <p id="levelDesc">进入新阶段</p>
+  <button class="btn block" onclick="document.getElementById('levelMask').classList.remove('on')">太棒了，继续加油</button>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
 <script>
-const KEY='pet-homework-v1';
-let S=JSON.parse(localStorage.getItem(KEY)||'null')||{exp:0,points:0,streak:0,lastDay:'',pin:'1234',activated:false,
-tasks:[['语文作业',10],['数学作业',10],['英语朗读15分钟',10],['阅读20分钟',8],['整理书包',5],['运动15分钟',8]].map(t=>({name:t[0],pts:t[1],done:false})),
-shop:[['看动画20分钟',50],['选一次晚餐',80],['周末公园游',150],['小玩具一个',200]]};
-function save(){localStorage.setItem(KEY,JSON.stringify(S))}
-function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
-function activate(){let c=document.getElementById('code').value.trim().toUpperCase();
- if(/^PET-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(c)){S.activated=true;save();document.getElementById('lock').style.display='none';toast('激活成功，团团来啦')}
- else toast('授权码不对，再核对一下')}
-if(S.activated)document.getElementById('lock').style.display='none';
-const stages=[[0,'幼崽期',.8],[60,'成长期',.92],[150,'少年期',1.02],[300,'青年期',1.12],[500,'明星期',1.22]];
+'use strict';
+const KEY='pet-homework-v2', OLD='pet-homework-v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const ICON_COLORS={'语':'#ff8fab','数':'#6ec6ff','英':'#c39bff','读':'#58c472','写':'#ffb25e','动':'#ff7a45','家':'#4ecdc4','艺':'#ff6b8f','★':'#ffc93d'};
+const WISH_COLORS=['#ff8fab','#6ec6ff','#ffc93d','#58c472','#c39bff','#ff9a6b'];
+const STAGES=[
+ {need:0,name:'幼崽期',acc:null,line:'刚来到小屋，陪我一起长大吧'},
+ {need:60,name:'成长期',acc:'accBow',line:'戴上蝴蝶结啦，是不是更可爱了'},
+ {need:150,name:'少年期',acc:'accScarf',line:'围上小围巾，学习更有劲啦'},
+ {need:300,name:'青年期',acc:'accGlasses',line:'戴上眼镜，变成小学霸啦'},
+ {need:500,name:'明星期',acc:'accCrown',line:'戴上皇冠，你是最棒的小主人'}];
+const FOODS=['🐟','🥛','🍗','🧀','🍎','🍰'];
+function defaults(){return{
+ activated:false,petName:'团团',pin:'1234',sound:true,
+ exp:0,points:0,streak:0,lastDay:'',day:todayStr(),checkDays:[],
+ totalDone:0,totalRedeem:0,
+ tasks:[
+  {name:'语文作业',pts:10,icon:'语',done:false},
+  {name:'数学作业',pts:10,icon:'数',done:false},
+  {name:'英语朗读 15 分钟',pts:10,icon:'英',done:false},
+  {name:'课外阅读 20 分钟',pts:8,icon:'读',done:false},
+  {name:'整理书包',pts:5,icon:'家',done:false},
+  {name:'运动 15 分钟',pts:8,icon:'动',done:false}],
+ shop:[
+  {name:'看动画 20 分钟',pts:50,icon:'🎬'},
+  {name:'选一次晚餐吃什么',pts:80,icon:'🍦'},
+  {name:'周末去公园玩',pts:150,icon:'🎠'},
+  {name:'心仪小玩具一个',pts:200,icon:'🧸'}],
+ log:[]};}
+let S;
+try{
+ S=JSON.parse(localStorage.getItem(KEY)||'null');
+ if(!S){const o=JSON.parse(localStorage.getItem(OLD)||'null');S=defaults();
+  if(o){S.activated=!!o.activated;S.exp=o.exp||0;S.points=o.points||0;S.streak=o.streak||0;
+   if(o.pin)S.pin=String(o.pin);
+   if(Array.isArray(o.tasks)&&o.tasks.length)S.tasks=o.tasks.map(t=>({name:t.name,pts:t.pts||10,icon:'★',done:!!t.done}));
+   if(Array.isArray(o.shop)&&o.shop.length)S.shop=o.shop.map(s=>({name:s[0],pts:s[1],icon:'🎁'}));}}
+}catch(e){S=defaults()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+/* 新的一天自动刷新 */
+(function(){const t=todayStr();
+ if(S.day!==t){S.day=t;S.tasks.forEach(x=>x.done=false);save();}
+ if(!Array.isArray(S.checkDays))S.checkDays=[];
+ if(!Array.isArray(S.log))S.log=[];})();
+
+let toastTimer;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('on'),2400);}
+
+/* 音效 */
+let AC=null;
+function beep(freq,dur,type,delay){if(!S.sound)return;
+ try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(delay||0);
+  o.type=type||'sine';o.frequency.setValueAtTime(freq,t);
+  g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur);}catch(e){}}
+const sndFeed=()=>{beep(660,.16,'sine',0);beep(880,.2,'sine',.1);beep(1180,.26,'sine',.2)};
+const sndLevel=()=>{[523,659,784,1047,1319].forEach((f,i)=>beep(f,.3,'triangle',i*.11))};
+const sndTap=()=>beep(520,.08,'sine',0);
+
+/* 激活 */
+function activate(){const c=$('codeInput').value.trim().toUpperCase();
+ if(/^PET-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(c)){S.activated=true;save();
+  $('lockMask').classList.remove('on');toast('激活成功，'+S.petName+'来啦');celebrate(26);sndLevel();render();}
+ else{toast('授权码不对，再核对一下');$('codeInput').classList.add('shake');
+  setTimeout(()=>$('codeInput').classList.remove('shake'),450);}}
+$('codeInput').addEventListener('keydown',e=>{if(e.key==='Enter')activate()});
+
+/* 页面切换 */
+function goPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));
+ $('page-'+p).classList.add('on');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.page===p));
+ window.scrollTo({top:0,behavior:'smooth'});sndTap();}
+
+/* 家长密码键盘 */
+let pinCallback=null,pinBuf='';
+function askPin(title,desc,cb){pinCallback=cb;pinBuf='';
+ $('pinTitle').textContent=title;$('pinDesc').textContent=desc;drawDots();
+ $('pinMask').classList.add('on');}
+function closePin(){$('pinMask').classList.remove('on');pinCallback=null;pinBuf='';}
+function drawDots(){const dots=$('pinDots').children;
+ for(let i=0;i<dots.length;i++){dots[i].className=i<pinBuf.length?'fill':'';dots[i].style.display=i<Math.max(4,S.pin.length)?'':'none';}}
+(function(){const pad=$('pinPad');let h='';
+ [1,2,3,4,5,6,7,8,9,'',0,'⌫'].forEach(k=>{
+  h+=k===''?'<span></span>':'<button onclick="pinKey(\''+k+'\')">'+k+'</button>';});
+ pad.innerHTML=h;})();
+function pinKey(k){sndTap();
+ if(k==='⌫'){pinBuf=pinBuf.slice(0,-1);drawDots();return;}
+ if(pinBuf.length>=6)return;pinBuf+=k;drawDots();
+ if(pinBuf.length>=S.pin.length){
+  if(pinBuf===S.pin){const cb=pinCallback;closePin();if(cb)cb();}
+  else{beep(220,.25,'square',0);$('pinModal').classList.add('shake');
+   setTimeout(()=>$('pinModal').classList.remove('shake'),450);
+   pinBuf='';setTimeout(drawDots,180);toast('密码不对，找爸爸妈妈确认哦');}}}
+
+/* 等级 */
+function levelInfo(){let lv=1;STAGES.forEach((s,i)=>{if(S.exp>=s.need)lv=i+1});
+ const cur=STAGES[lv-1],next=STAGES[lv]||null;
+ const pct=next?Math.min(100,(S.exp-cur.need)/(next.need-cur.need)*100):100;
+ return{lv,cur,next,pct};}
+
+/* 渲染 */
+function taskHTML(t,i){const c=ICON_COLORS[t.icon]||'#ffc93d';
+ return '<div class="task'+(t.done?' done':'')+'">'+
+  '<div class="task-icon" style="background:linear-gradient(145deg,'+c+','+c+'cc)">'+esc(t.icon)+'</div>'+
+  '<div class="task-main"><div class="task-name">'+esc(t.name)+'</div>'+
+  '<div class="task-meta">奖励 <span class="pts">+'+t.pts+' ★</span> · 成长 +'+t.pts+'</div></div>'+
+  (t.done?'<button class="btn green" disabled>已喂饱 ✓</button>'
+         :'<button class="btn" onclick="finishTask('+i+')">完成</button>')+
+  '<button class="del" title="删除任务" onclick="delTask('+i+')">×</button></div>';}
 function render(){
- let lv=1,st=stages[0];stages.forEach((s,i)=>{if(S.exp>=s[0]){lv=i+1;st=s}});
- let next=stages[lv]?stages[lv][0]:S.exp;
- document.getElementById('petName').textContent='团团 · Lv.'+lv+' '+st[1];
- document.getElementById('petSvg').style.transform='scale('+st[2]+')';
- document.getElementById('expBar').style.width=(next>S.exp?Math.min(100,S.exp/next*100):100)+'%';
- exp.textContent=S.exp;points.textContent=S.points;streak.textContent=S.streak;
- mood.textContent=S.tasks.every(t=>t.done)?'今天任务全完成，团团吃饱啦':'团团饿啦，完成一项任务喂它吧';
- tasks.innerHTML=S.tasks.map((t,i)=>'<div class="task"><span>'+t.name+'<br><small>+'+t.pts+' 成长值 / 积分</small></span>'+
-  (t.done?'<button disabled>已喂饱</button>':'<button onclick="finish('+i+')">完成</button>')+'</div>').join('');
- shop.innerHTML=S.shop.map((s,i)=>'<div class="item"><b>'+s[0]+'</b><p>'+s[1]+' 积分</p><button '+(S.points<s[1]?'disabled':'')+' onclick="redeem('+i+')">兑换</button></div>').join('');
+ const L=levelInfo(),doneCount=S.tasks.filter(t=>t.done).length;
+ $('pillPoints').textContent=S.points;
+ $('petNameLabel').textContent=S.petName;
+ $('lvBadge').textContent='Lv.'+L.lv+' '+L.cur.name;
+ $('stageLabel').textContent=L.cur.name+' · '+L.cur.line;
+ $('progressFill').style.width=Math.max(4,L.pct)+'%';
+ $('progressText').textContent=L.next?(S.exp+' / '+L.next.need+'，还差 '+(L.next.need-S.exp)):(S.exp+' · 已满级');
+ let stars='';for(let i=0;i<5;i++)stars+='<span class="'+(i<L.lv?'on':'')+'">★</span>';
+ $('progressStars').innerHTML=stars;
+ $('statExp').textContent=S.exp;$('statPoints').textContent=S.points;$('statStreak').textContent=S.streak;
+ $('shopPoints').textContent=S.points+' ★';
+ ['accBow','accScarf','accGlasses','accCrown'].forEach(id=>$(id).style.display='none');
+ if(L.cur.acc)$(L.cur.acc).style.display='';
+ $('accStar').style.display=L.lv>=3?'':'none';
+ const pet=$('pet');const scale=[.86,.94,1,1.05,1.1][L.lv-1];
+ pet.style.width=(238*scale)+'px';pet.style.height=(238*scale)+'px';
+ if(S.tasks.length&&doneCount===S.tasks.length)
+  $('speech').textContent='今天全部完成，'+S.petName+'吃饱啦，你真棒！';
+ else if(doneCount>0)$('speech').textContent='好吃好吃！还剩 '+(S.tasks.length-doneCount)+' 项，加油';
+ else $('speech').textContent=S.petName+'饿啦，完成一项任务喂它吧';
+ const th=S.tasks.map(taskHTML).join('')||'<div class="empty">还没有任务，去任务页添加吧</div>';
+ $('homeTasks').innerHTML=th;$('taskList').innerHTML=th;
+ $('taskSummary').textContent='今日已完成 '+doneCount+' / '+S.tasks.length+' 项 · 家长确认才算完成，积分和成长值一起到账。';
+ $('shopList').innerHTML=S.shop.map((s,i)=>{
+  const c=WISH_COLORS[i%WISH_COLORS.length],can=S.points>=s.pts;
+  return '<div class="item"><div class="item-icon" style="background:linear-gradient(145deg,'+c+','+c+'bb)">'+esc(s.icon)+'</div>'+
+   '<div class="item-name">'+esc(s.name)+'</div><div class="item-price">★ '+s.pts+' 积分</div>'+
+   '<button class="btn'+(can?' green':'')+'" '+(can?'':'disabled')+' onclick="redeem('+i+')">'+
+   (can?'兑换':'还差 '+(s.pts-S.points))+'</button></div>';}).join('')
+  ||'<div class="empty">心愿小铺是空的</div>';
+ $('logList').innerHTML=S.log.slice(0,12).map(l=>
+  '<div class="log-item"><span class="t">'+esc(l.t)+'</span><span>'+esc(l.m)+'</span></div>').join('')
+  ||'<div class="empty">完成第一项任务后，这里会有记录</div>';
+ const names=['日','一','二','三','四','五','六'],now=new Date();
+ let wk='';for(let i=6;i>=0;i--){const d=new Date(now.getTime()-i*864e5);
+  const key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+  const done=S.checkDays.includes(key);
+  wk+='<div class="day'+(done?' done':'')+(i===0?' today':'')+'"><i>'+(done?'✓':d.getDate())+'</i>周'+names[d.getDay()]+'</div>';}
+ $('weekRow').innerHTML=wk;
+ $('sumDone').textContent=S.totalDone;$('sumRedeem').textContent=S.totalRedeem;
+ $('sumDays').textContent=S.checkDays.length;
+ $('weekSummary').textContent='连续打卡 '+S.streak+' 天 · '+S.petName+'现在是 Lv.'+L.lv+' '+L.cur.name+
+  ' · 还剩 '+(S.tasks.length-doneCount)+' 项今日任务';
+ $('soundSwitch').className='switch'+(S.sound?' on':'');
  save();}
-function finish(i){let p=prompt('家长确认：请输入家长密码');if(p===null)return;
- if(p!==S.pin){toast('密码不对，找爸爸妈妈确认哦');return}
- let t=S.tasks[i];t.done=true;S.exp+=t.pts;S.points+=t.pts;
- let today=new Date().toDateString();
- if(S.lastDay!==today){S.streak=(S.lastDay===new Date(Date.now()-864e5).toDateString())?S.streak+1:1;S.lastDay=today}
- toast('喂饱啦 +'+t.pts);render()}
-function addTask(){let n=newTask.value.trim(),p=+newPts.value||10;if(!n)return toast('先写任务名');
- S.tasks.push({name:n,pts:p,done:false});newTask.value='';render()}
-function redeem(i){let p=prompt('家长确认兑换，请输入家长密码');if(p!==S.pin)return toast('密码不对');
- S.points-=S.shop[i][1];toast('兑换成功：'+S.shop[i][0]);render()}
-function setPin(){if(pin.value.trim().length<4)return toast('密码至少4位');S.pin=pin.value.trim();save();toast('家长密码已更新')}
-function resetDay(){S.tasks.forEach(t=>t.done=false);render();toast('新的一天，任务已重置')}
+
+/* 喂食动画 */
+function feedAnim(){const room=$('room'),pet=$('pet');
+ pet.classList.remove('happy');void pet.offsetWidth;pet.classList.add('happy');
+ $('eyesOpen').style.display='none';$('eyesHappy').style.display='';
+ setTimeout(()=>{$('eyesOpen').style.display='';$('eyesHappy').style.display='none';},900);
+ const food=document.createElement('div');food.className='food-fly';
+ food.textContent=FOODS[Math.floor(Math.random()*FOODS.length)];
+ food.style.cssText='left:16%;bottom:120px;font-size:42px;--tx:118px;--ty:-64px';
+ room.appendChild(food);setTimeout(()=>food.remove(),900);
+ for(let i=0;i<7;i++){const h=document.createElement('div');h.className='heart-float';
+  h.textContent=i%3===2?'★':'♥';
+  h.style.cssText='left:'+(38+Math.random()*26)+'%;bottom:'+(196+Math.random()*30)+'px;'+
+   'font-size:'+(16+Math.random()*14)+'px;animation-delay:'+(i*0.09)+'s'+(i%3===2?';color:#ffc93d':'');
+  room.appendChild(h);setTimeout(()=>h.remove(),1800);}}
+function celebrate(n){const colors=['#ff8fab','#ffd93d','#7ed491','#6ec6ff','#ff9a6b','#c39bff'];
+ for(let i=0;i<(n||40);i++){const c=document.createElement('div');c.className='confetti';
+  const s=6+Math.random()*7;
+  c.style.cssText='left:'+(Math.random()*100)+'vw;width:'+s+'px;height:'+(s*0.55)+'px;background:'+
+   colors[i%colors.length]+';animation-duration:'+(1.6+Math.random()*1.4)+'s;animation-delay:'+(Math.random()*0.35)+'s';
+  document.body.appendChild(c);setTimeout(()=>c.remove(),3600);}}
+function addLog(m){const d=new Date();
+ const t=(d.getMonth()+1)+'月'+d.getDate()+'日 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+ S.log.unshift({t,m});S.log=S.log.slice(0,40);}
+
+/* 任务完成 */
+function finishTask(i){const t=S.tasks[i];if(!t||t.done)return;
+ askPin('家长确认','「'+t.name+'」真的完成了吗？确认后喂'+S.petName+' +'+t.pts+' 分',()=>{
+  const before=levelInfo().lv;
+  t.done=true;S.exp+=t.pts;S.points+=t.pts;S.totalDone++;
+  const today=todayStr();
+  if(!S.checkDays.includes(today)){S.checkDays.push(today);
+   const y=new Date(Date.now()-864e5);
+   const yk=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();
+   S.streak=S.checkDays.includes(yk)?S.streak+1:1;S.lastDay=today;}
+  addLog('完成「'+t.name+'」，喂食 +'+t.pts+' ★');
+  goPage('home');render();feedAnim();sndFeed();
+  toast('喂饱啦 +'+t.pts+' ★ '+S.petName+'开心地跳起来了');
+  const after=levelInfo();
+  if(after.lv>before){setTimeout(()=>{
+    $('levelTitle').textContent=S.petName+'升级到 Lv.'+after.lv+' 啦！';
+    $('levelDesc').textContent='进入「'+after.cur.name+'」：'+after.cur.line;
+    $('levelMask').classList.add('on');celebrate(56);sndLevel();},950);}
+  else if(S.tasks.every(x=>x.done)){setTimeout(()=>celebrate(36),650);}
+ });}
+function addTask(){const name=$('newTaskName').value.trim();
+ if(!name)return toast('先写任务名称');
+ S.tasks.push({name,pts:+$('newTaskPts').value,icon:$('newTaskIcon').value,done:false});
+ $('newTaskName').value='';render();toast('任务加好啦');sndTap();}
+function delTask(i){const t=S.tasks[i];
+ askPin('家长确认','删除任务「'+t.name+'」吗？',()=>{
+  S.tasks.splice(i,1);render();toast('任务已删除');});}
+function resetDay(manual){const doReset=()=>{S.tasks.forEach(t=>t.done=false);S.day=todayStr();
+  render();toast('新的一天，'+S.petName+'等你来喂');};
+ if(manual)askPin('家长确认','开启新的一天，重置今日任务吗？',doReset);else doReset();}
+
+/* 心愿兑换 */
+function redeem(i){const s=S.shop[i];if(!s||S.points<s.pts)return;
+ askPin('家长确认兑换','用 '+s.pts+' ★ 兑换「'+s.name+'」吗？',()=>{
+  S.points-=s.pts;S.totalRedeem++;
+  addLog('兑换心愿「'+s.name+'」，-'+s.pts+' ★');
+  render();celebrate(34);sndLevel();
+  toast('兑换成功：'+s.name+'，记得兑现哦');});}
+function addWish(){const name=$('newWishName').value.trim();
+ const pts=Math.max(10,Math.min(9999,+$('newWishPts').value||100));
+ if(!name)return toast('先写心愿名称');
+ S.shop.push({name,pts,icon:$('newWishIcon').value});
+ $('newWishName').value='';render();toast('心愿放进小铺啦');sndTap();}
+
+/* 家长设置 */
+function toggleSound(){S.sound=!S.sound;render();if(S.sound)sndFeed();
+ toast(S.sound?'音效已打开':'音效已关闭');}
+function renamePet(){const n=$('petNameInput').value.trim();
+ if(!n)return toast('先写新名字');
+ askPin('家长确认','把宠物改名为「'+n+'」吗？',()=>{
+  S.petName=n;$('petNameInput').value='';render();toast('以后就叫'+n+'啦');});}
+function changePin(){const n=$('newPin').value.trim();
+ if(!/^\d{4,6}$/.test(n))return toast('新密码要 4-6 位数字');
+ askPin('家长确认','先输入现在的密码，再改成新密码',()=>{
+  S.pin=n;$('newPin').value='';save();toast('家长密码已更新');});}
+function wipeAll(){askPin('家长确认','清除全部数据？宠物、积分、记录都会消失',()=>{
+  localStorage.removeItem(KEY);localStorage.removeItem(OLD);location.reload();});}
+
+/* 点宠物互动 */
+$('pet').addEventListener('click',()=>{if(!S.activated)return;
+ feedAnim();sndTap();
+ const lines=['嘿嘿，好痒呀','摸摸头，今天也要加油','写完作业记得喂我哦','你是我最喜欢的小主人','陪你一起长大'];
+ $('speech').textContent=lines[Math.floor(Math.random()*lines.length)];});
+
+if(!S.activated)$('lockMask').classList.add('on');
 render();
 </script></body></html>
