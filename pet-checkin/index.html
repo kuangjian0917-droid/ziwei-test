@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>作业打卡养宠物 · 家庭版</title>
+<style>
+*{box-sizing:border-box;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+body{margin:0;background:linear-gradient(180deg,#fff7e8,#ffeef5);color:#3a2a1a}
+.wrap{max-width:480px;margin:0 auto;padding:16px}
+h1{text-align:center;font-size:24px;margin:8px 0 2px}.sub{text-align:center;color:#8a6d4f;font-size:13px;margin-bottom:14px}
+.card{background:#fff;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 4px 16px rgba(180,120,60,.12)}
+.pet{text-align:center}.pet svg{transition:transform .4s}
+.lv{font-size:18px;font-weight:700}.bar{height:12px;background:#f3e2cc;border-radius:8px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb347,#ff7b9c);width:0;transition:width .5s}
+.stats{display:flex;justify-content:space-around;text-align:center;font-size:13px}.stats b{font-size:20px;display:block}
+.task{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid #f7ead8}
+.task:last-child{border:0}.task span{flex:1}.task small{color:#b07d4f}
+button{border:0;border-radius:999px;padding:9px 16px;background:#ff8a5c;color:#fff;font-weight:700;cursor:pointer}
+button:disabled{background:#ddd;color:#999}button.ghost{background:#fff3e6;color:#c96a2e}
+input,select{padding:10px;border:1px solid #ecd9c0;border-radius:10px;width:100%;margin:4px 0}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:10px}.item{background:#fff8ef;border-radius:14px;padding:12px;text-align:center}
+#lock{position:fixed;inset:0;background:rgba(60,40,20,.55);display:flex;align-items:center;justify-content:center;z-index:9}
+#lock .card{width:88%;max-width:360px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#3a2a1a;color:#fff;padding:10px 18px;border-radius:999px;display:none;z-index:10}
+</style></head><body>
+<div id="lock"><div class="card"><h2 style="text-align:center">激活你的小宠物</h2>
+<p style="font-size:13px;color:#8a6d4f">输入购买后收到的授权码，一码一台设备，终身可用。</p>
+<input id="code" placeholder="授权码，如 PET-XXXX-XXXX">
+<button style="width:100%" onclick="activate()">激活开始</button>
+<p style="font-size:12px;text-align:center;color:#bbb">演示码 PET-DEMO-2026 可体验</p></div></div>
+
+<div class="wrap">
+<h1>作业打卡养宠物</h1><div class="sub">完成任务喂饱它 · 家长确认才算数</div>
+<div class="card pet">
+<svg id="petSvg" width="170" height="170" viewBox="0 0 200 200">
+<ellipse cx="100" cy="168" rx="58" ry="12" fill="#f3ddc0"/>
+<path d="M55 62 L40 22 L82 42 Z" fill="#ffb26b"/><path d="M145 62 L160 22 L118 42 Z" fill="#ffb26b"/>
+<path d="M58 58 L50 34 L74 46 Z" fill="#ffd9c2"/><path d="M142 58 L150 34 L126 46 Z" fill="#ffd9c2"/>
+<circle cx="100" cy="102" r="62" fill="#ffc98a"/>
+<circle cx="78" cy="98" r="7" fill="#3a2a1a"/><circle cx="122" cy="98" r="7" fill="#3a2a1a"/>
+<circle cx="80" cy="95" r="2.4" fill="#fff"/><circle cx="124" cy="95" r="2.4" fill="#fff"/>
+<path d="M94 114 Q100 120 106 114" stroke="#c96a2e" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="62" cy="114" r="9" fill="#ffb3c2" opacity=".8"/><circle cx="138" cy="114" r="9" fill="#ffb3c2" opacity=".8"/>
+<path d="M28 104 H52 M30 118 L52 112 M172 104 H148 M170 118 L148 112" stroke="#d99a5c" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<div class="lv" id="petName">团团 · Lv.1 幼崽期</div>
+<div class="bar"><i id="expBar"></i></div>
+<div class="stats"><div><b id="exp">0</b>成长值</div><div><b id="points">0</b>心愿积分</div><div><b id="streak">0</b>连续打卡天</div></div>
+<p id="mood" style="color:#c96a2e;font-size:14px">团团饿啦，完成一项任务喂它吧</p>
+</div>
+
+<div class="card"><h3>今日任务</h3><div id="tasks"></div>
+<div class="row" style="margin-top:10px"><input id="newTask" placeholder="家长添加任务，如 背10个单词"><input id="newPts" type="number" value="10" style="flex:.35"></div>
+<button class="ghost" style="width:100%" onclick="addTask()">+ 添加任务</button></div>
+
+<div class="card"><h3>心愿小铺（家长可改）</h3><div class="shop" id="shop"></div></div>
+
+<div class="card"><h3>家长设置</h3>
+<div class="row"><input id="pin" placeholder="家长确认密码（默认1234）"><button class="ghost" onclick="setPin()">保存密码</button></div>
+<p style="font-size:12px;color:#999">孩子点「完成」后须家长输密码确认，积分才到账。数据只存在本机浏览器，不上传。</p>
+<button class="ghost" onclick="resetDay()">新的一天（重置今日任务）</button></div>
+</div><div class="toast" id="toast"></div>
+
+<script>
+const KEY='pet-homework-v1';
+let S=JSON.parse(localStorage.getItem(KEY)||'null')||{exp:0,points:0,streak:0,lastDay:'',pin:'1234',activated:false,
+tasks:[['语文作业',10],['数学作业',10],['英语朗读15分钟',10],['阅读20分钟',8],['整理书包',5],['运动15分钟',8]].map(t=>({name:t[0],pts:t[1],done:false})),
+shop:[['看动画20分钟',50],['选一次晚餐',80],['周末公园游',150],['小玩具一个',200]]};
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+function activate(){let c=document.getElementById('code').value.trim().toUpperCase();
+ if(/^PET-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(c)){S.activated=true;save();document.getElementById('lock').style.display='none';toast('激活成功，团团来啦')}
+ else toast('授权码不对，再核对一下')}
+if(S.activated)document.getElementById('lock').style.display='none';
+const stages=[[0,'幼崽期',.8],[60,'成长期',.92],[150,'少年期',1.02],[300,'青年期',1.12],[500,'明星期',1.22]];
+function render(){
+ let lv=1,st=stages[0];stages.forEach((s,i)=>{if(S.exp>=s[0]){lv=i+1;st=s}});
+ let next=stages[lv]?stages[lv][0]:S.exp;
+ document.getElementById('petName').textContent='团团 · Lv.'+lv+' '+st[1];
+ document.getElementById('petSvg').style.transform='scale('+st[2]+')';
+ document.getElementById('expBar').style.width=(next>S.exp?Math.min(100,S.exp/next*100):100)+'%';
+ exp.textContent=S.exp;points.textContent=S.points;streak.textContent=S.streak;
+ mood.textContent=S.tasks.every(t=>t.done)?'今天任务全完成，团团吃饱啦':'团团饿啦，完成一项任务喂它吧';
+ tasks.innerHTML=S.tasks.map((t,i)=>'<div class="task"><span>'+t.name+'<br><small>+'+t.pts+' 成长值 / 积分</small></span>'+
+  (t.done?'<button disabled>已喂饱</button>':'<button onclick="finish('+i+')">完成</button>')+'</div>').join('');
+ shop.innerHTML=S.shop.map((s,i)=>'<div class="item"><b>'+s[0]+'</b><p>'+s[1]+' 积分</p><button '+(S.points<s[1]?'disabled':'')+' onclick="redeem('+i+')">兑换</button></div>').join('');
+ save();}
+function finish(i){let p=prompt('家长确认：请输入家长密码');if(p===null)return;
+ if(p!==S.pin){toast('密码不对，找爸爸妈妈确认哦');return}
+ let t=S.tasks[i];t.done=true;S.exp+=t.pts;S.points+=t.pts;
+ let today=new Date().toDateString();
+ if(S.lastDay!==today){S.streak=(S.lastDay===new Date(Date.now()-864e5).toDateString())?S.streak+1:1;S.lastDay=today}
+ toast('喂饱啦 +'+t.pts);render()}
+function addTask(){let n=newTask.value.trim(),p=+newPts.value||10;if(!n)return toast('先写任务名');
+ S.tasks.push({name:n,pts:p,done:false});newTask.value='';render()}
+function redeem(i){let p=prompt('家长确认兑换，请输入家长密码');if(p!==S.pin)return toast('密码不对');
+ S.points-=S.shop[i][1];toast('兑换成功：'+S.shop[i][0]);render()}
+function setPin(){if(pin.value.trim().length<4)return toast('密码至少4位');S.pin=pin.value.trim();save();toast('家长密码已更新')}
+function resetDay(){S.tasks.forEach(t=>t.done=false);render();toast('新的一天，任务已重置')}
+render();
+</script></body></html>
