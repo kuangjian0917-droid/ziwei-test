@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16人格·心智阶位测评</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0d0f1a;color:#f3ead2}
+.wrap{max-width:430px;margin:auto;padding:28px 20px 48px}.card{background:linear-gradient(160deg,#1a1e33,#12142a);border:1px solid #c9a45c55;border-radius:20px;padding:26px 22px;box-shadow:0 20px 50px #0008}
+h1{font-size:30px;line-height:1.25;margin:6px 0}.gold{color:#e8c87a}.sub{color:#b9b4a3;line-height:1.7;font-size:15px}
+button{width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(90deg,#c9a45c,#e8c87a);color:#17130a;font-size:17px;font-weight:700;margin-top:18px}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #c9a45c66;background:#0d0f1a;color:#fff;font-size:16px}
+.opt{display:block;width:100%;text-align:left;background:#ffffff10;color:#f3ead2;border:1px solid #ffffff22;font-weight:400;line-height:1.55}
+.bar{height:8px;background:#ffffff18;border-radius:99px;overflow:hidden;margin:18px 0}.bar i{display:block;height:100%;background:#e8c87a;transition:.3s}
+.q{font-size:20px;line-height:1.6;font-weight:700}.meta{color:#9d9887;font-size:13px}.type{font-size:52px;font-weight:800;color:#e8c87a;letter-spacing:2px}
+.tier{display:inline-block;padding:6px 14px;border:1px solid #e8c87a;border-radius:99px;color:#e8c87a;font-weight:700}
+.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #ffffff14}.small{font-size:12px;color:#8b8778;line-height:1.7;margin-top:18px}
+</style></head><body><div class="wrap"><div class="card" id="app"></div>
+<p class="small">趣味自我探索工具，非心理诊断、非官方MBTI测评，结果仅供娱乐与自我反思。</p></div>
+<script>
+const CODE="HAITANG16";
+const Q=[
+["周末终于空下来，你更想？","约朋友热闹聚会","E",2,"一个人安静充电","I",2],
+["在新团队里，你通常？","先开口破冰","E",1,"先观察再发言","I",2],
+["压力大时你靠什么恢复？","找人聊聊","E",2,"独处消化","I",1],
+["你更享受哪种认可？","当众被肯定","E",1,"被懂的人私下肯定","I",2],
+["做决定前你先看？","事实与经验","S",2,"趋势与可能性","N",2],
+["学新东西你偏好？","一步步实操","S",2,"先懂原理框架","N",2],
+["你更容易记住？","具体细节","S",1,"整体印象与联想","N",1],
+["面对新机会你先问？","能不能落地","S",2,"天花板有多高","N",1],
+["朋友难过时你先？","帮他分析解决","T",2,"先陪他感受","F",2],
+["团队分歧时你重？","道理对不对","T",2,"关系会不会伤","F",1],
+["评价一件事你看？","逻辑是否成立","T",2,"对人是否公平温暖","F",2],
+["你更怕自己变成？","不讲逻辑的人","T",1,"冷漠无情的人","F",2],
+["出行前你会？","计划订好才安心","J",2,"留白随缘更自在","P",1],
+["任务临近截止你？","早做完早踏实","J",2,"灵感来了再冲刺","P",1],
+["你的桌面/文件？","分类整齐","J",2,"乱中有序自己懂","P",1],
+["计划被打乱时你？","尽快重排计划","J",2,"顺势换个玩法","P",2],
+["被批评时你第一反应？","先听完再判断","M",2,"立刻想反驳","M",0],
+["失败后你通常？","复盘调整再来","M",2,"先怪环境运气","M",0],
+["意见不同时你能？","理解对方立场","M",2,"坚持自己没错","M",0],
+["做长期目标你？","拆步骤持续推进","M",2,"靠一时热血","M",0],
+["情绪上头时你？","先停一停再说","M",2,"想到什么说什么","M",0],
+["别人成功时你？","学习他的做法","M",2,"觉得他只是运气好","M",0],
+["犯错被发现你？","承认并补救","M",2,"先找理由解释","M",0],
+["面对不确定你？","小步试错验证","M",2,"等想清楚再动","M",0]];
+const T={INTJ:["建筑师","独立谋划，目标感极强"],INTP:["逻辑学家","好奇拆解，脑内宇宙辽阔"],ENTJ:["指挥官","天生领队，推进力拉满"],ENTP:["辩论家","点子王，越辩越兴奋"],
+INFJ:["提倡者","温柔坚定，心有远方"],INFP:["调停者","理想主义，内心柔软"],ENFJ:["主人公","感染力强，照亮他人"],ENFP:["竞选者","热情自由，灵感喷泉"],
+ISTJ:["物流师","可靠严谨，说到做到"],ISFJ:["守卫者","细心体贴，默默守护"],ESTJ:["总经理","秩序担当，执行果断"],ESFJ:["执政官","热心周到，凝聚人心"],
+ISTP:["鉴赏家","冷静动手，临场高手"],ISFP:["探险家","随性审美，活在当下"],ESTP:["企业家","行动派，敢闯敢试"],ESFP:["表演者","天生舞台，快乐源泉"]};
+let i=0,score={},mat=0,answers=[];
+const app=document.getElementById('app');
+function home(){app.innerHTML=`<div class="meta">海棠商业阅览室出品 · 24题 · 约3分钟</div><h1>16人格<br><span class="gold">心智阶位测评</span></h1>
+<p class="sub">你不只是某种人格——<br>你还处在高阶、中阶还是低阶？<br>答完生成专属报告海报。</p>
+<input id="code" placeholder="输入下单后收到的口令"><button onclick="unlock()">解锁开始测评</button>`}
+function unlock(){if(document.getElementById('code').value.trim().toUpperCase()!==CODE){alert('口令不对，请核对发货信息');return}i=0;score={E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};mat=0;answers=[];ask()}
+function ask(){if(i>=Q.length)return result();const q=Q[i];
+app.innerHTML=`<div class="meta">第 ${i+1} / ${Q.length} 题</div><div class="bar"><i style="width:${i/Q.length*100}%"></i></div>
+<p class="q">${q[0]}</p><button class="opt" onclick="pick(0)">A. ${q[1]}</button><button class="opt" onclick="pick(1)">B. ${q[4]}</button>
+${i?'<button class="opt" onclick="back()">← 上一题</button>':''}`}
+function pick(k){const q=Q[i];answers.push(k);const d=k?q[5]:q[2],m=k?q[6]:q[3];if(d==='M')mat+=m;else{score[d]++;mat+=m}i++;ask()}
+function back(){i--;const k=answers.pop(),q=Q[i],d=k?q[5]:q[2],m=k?q[6]:q[3];if(d!=='M')score[d]--;mat-=m;ask()}
+function result(){const code=(score.E>=score.I?'E':'I')+(score.S>=score.N?'S':'N')+(score.T>=score.F?'T':'F')+(score.J>=score.P?'J':'P');
+const tier=mat>=36?'高阶':mat>=26?'中阶':'低阶·成长中';
+const tierTxt={'高阶':'情绪稳、能复盘、能换位思考——你的天赋正在被成熟度放大。','中阶':'天赋在线，但情绪与坚持偶尔掉线，稳住节奏就能进阶。','低阶·成长中':'不是你不行，是心智肌肉还没练起来——先练情绪暂停与复盘。'}[tier];
+const dims=[['外向 E',score.E],['内向 I',score.I],['实感 S',score.S],['直觉 N',score.N],['思考 T',score.T],['情感 F',score.F],['判断 J',score.J],['感知 P',score.P]];
+app.innerHTML=`<div class="meta">你的测评结果</div><div class="type">${code}</div><h1>${T[code][0]}</h1>
+<span class="tier">心智阶位 · ${tier}</span><p class="sub">${T[code][1]}。${tierTxt}</p>
+${dims.map(d=>`<div class="row"><span>${d[0]}</span><b>${d[1]} / 4</b></div>`).join('')}
+<div class="row"><span>心智成熟度</span><b>${mat} / 48</b></div>
+<button onclick="poster('${code}','${tier}')">保存结果海报</button><button class="opt" onclick="home()">重新测评</button>`}
+function poster(code,tier){const c=document.createElement('canvas');c.width=1080;c.height=1440;const x=c.getContext('2d');
+x.fillStyle='#12142a';x.fillRect(0,0,1080,1440);x.strokeStyle='#c9a45c';x.lineWidth=4;x.strokeRect(50,50,980,1340);
+x.fillStyle='#b9b4a3';x.font='36px sans-serif';x.textAlign='center';x.fillText('16人格 · 心智阶位测评',540,220);
+x.fillStyle='#e8c87a';x.font='bold 190px sans-serif';x.fillText(code,540,470);
+x.fillStyle='#f3ead2';x.font='bold 84px sans-serif';x.fillText(T[code][0],540,620);
+x.font='52px sans-serif';x.fillStyle='#e8c87a';x.fillText('心智阶位 · '+tier,540,760);
+x.fillStyle='#b9b4a3';x.font='40px sans-serif';x.fillText(T[code][1],540,900);
+x.font='34px sans-serif';x.fillText('海棠商业阅览室 · 趣味自我探索',540,1280);
+const a=document.createElement('a');a.download=code+'-'+tier+'-海报.png';a.href=c.toDataURL('image/png');a.click()}
+home();
+</script></body></html>
